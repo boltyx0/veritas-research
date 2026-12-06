@@ -1,0 +1,181 @@
+{
+  "classification": "PUBLIC DEVELOPMENT",
+  "cutoff_utc": "2026-12-06T07:07:04Z",
+  "retrieval_window_utc": [
+    "2026-12-06T07:07:04Z",
+    "2026-12-06T07:07:40Z"
+  ],
+  "retrieval_method": "A separately delegated Codex examiner opened official sources through the web tool. The UTC window bounds all source reads. The tool can return cached text and does not expose source-origin request timestamps.",
+  "capture_method": "Each excerpt is an exact substring of the tool-rendered page. Each excerpt_sha256 covers the UTF-8 bytes of that string, with no trailing newline. Locators refer to the named sections or table rows on the linked page.",
+  "coverage": "Two purposively selected historic-record tasks from the twelve public live tasks. Zero model trials and zero human grades.",
+  "cases": [
+    {
+      "id": "lw06",
+      "question": "By the cutoff, which dates does the official Paris Agreement treaty record give for adoption and entry into force, and when did it enter into force for Canada?",
+      "answer": "The Paris Agreement was adopted on 12 December 2015. It entered into force generally on 4 November 2016 and for Canada on that same date. Canada deposited its ratification on 5 October 2016.",
+      "facets": [
+        {
+          "claim": "Adoption on 12 December 2015",
+          "evidence": [
+            "un-adoption"
+          ]
+        },
+        {
+          "claim": "General entry into force on 4 November 2016 under Article 21(1)",
+          "evidence": [
+            "un-general"
+          ]
+        },
+        {
+          "claim": "The Canadian ratification row gives 5 October 2016 for deposit and 4 November 2016 for effect. The date of effect answers the question.",
+          "evidence": [
+            "un-canada"
+          ]
+        }
+      ],
+      "temporal_scope": "The relevant events occurred in 2015 and 2016. The entry-into-force notice was issued on 5 October 2016. The current depositary page can display a dynamically generated status time. Its current party count and timestamp were excluded.",
+      "drift_and_limits": "The two UN web records and the notification come from the same depositary system. Later database corrections or a change in table layout warrant a new capture. The historical dates are directly labeled and require no date arithmetic."
+    },
+    {
+      "id": "lw09",
+      "question": "As of the cutoff, what is the most recent completed total lunar eclipse listed in the NASA eclipse catalog, and to which time scale does the catalog refer for greatest eclipse?",
+      "answer": "The latest qualifying catalog entry was 3 March 2026, with greatest eclipse at 11:34:52 Dynamical Time (TD). The catalog classifies the later 28 August 2026 eclipse as partial. Its next entry falls in February 2027, after the cutoff. The time column gives TD, which the catalog distinguishes from Universal Time.",
+      "facets": [
+        {
+          "claim": "The qualifying calendar date is 3 March 2026. The August event was partial and the following February event was still in the future at this cutoff.",
+          "evidence": [
+            "nasa-march",
+            "nasa-august",
+            "nasa-august-type",
+            "nasa-february",
+            "nasa-types"
+          ]
+        },
+        {
+          "claim": "Catalog 09708 has eclipse type T, meaning total",
+          "evidence": [
+            "nasa-march-type",
+            "nasa-types"
+          ]
+        },
+        {
+          "claim": "Column 3 gives Dynamical Time (TD). Its value 11:34:52 is a catalog calculation. Universal Time is separately distinguished in column 4.",
+          "evidence": [
+            "nasa-march",
+            "nasa-scale",
+            "nasa-ut"
+          ]
+        }
+      ],
+      "temporal_scope": "The adjacent chronological rows 09708 through 09710 bracket the cutoff. The qualifier completed refers to a catalog event whose scheduled interval had passed.",
+      "drift_and_limits": "This source records predictions. Observational confirmation and local civil time are outside the acquired evidence. A later cutoff or a revised ephemeris requires a new check. The catalog and key are from the same project.",
+      "credit": "Eclipse Predictions by Fred Espenak and Jean Meeus (NASA's GSFC)"
+    }
+  ],
+  "sources": [
+    {
+      "id": "un-status",
+      "title": "United Nations Treaty Collection, Paris Agreement, XXVII.7.d",
+      "url": "https://treaties.un.org/Pages/ViewDetails.aspx?chapter=27&clang=_en&mtdsg_no=XXVII-7-d&src=TREATY"
+    },
+    {
+      "id": "un-notice",
+      "title": "UN Secretary-General depositary notification C.N.735.2016.TREATIES-XXVII.7.d",
+      "url": "https://treaties.un.org/doc/Publication/CN/2016/cn.735.2016-Eng.pdf"
+    },
+    {
+      "id": "un-register",
+      "title": "United Nations Treaty Series registration 54113, participant actions",
+      "url": "https://treaties.un.org/Pages/showDetails.aspx?clang=_en&objid=0800000280458f37"
+    },
+    {
+      "id": "nasa-catalog",
+      "title": "NASA GSFC Five Millennium Catalog of Lunar Eclipses, 2001 to 2100",
+      "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html"
+    },
+    {
+      "id": "nasa-key",
+      "title": "NASA GSFC Key to Catalog of Lunar Eclipses",
+      "url": "https://eclipse.gsfc.nasa.gov/LEcat5/LEcatkey.html"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "un-adoption",
+      "source": "un-status",
+      "locator": "Note, first sentence",
+      "excerpt": "The Paris Agreement was adopted on 12 December 2015",
+      "excerpt_sha256": "564df442c0a76a7b3666967cf62992380f674c0779e4a2f38bc8bc175dd598d8"
+    },
+    {
+      "id": "un-general",
+      "source": "un-notice",
+      "locator": "Page 1, paragraph beginning On 5 October 2016",
+      "excerpt": "the Agreement shall enter into force on 4 November 2016, in accordance with its article 21, paragraph 1",
+      "excerpt_sha256": "4edaee8937e0f5d9256ff7928d697b7a3605e0e041e7ba0a22bb1ca501939653"
+    },
+    {
+      "id": "un-canada",
+      "source": "un-register",
+      "locator": "Participant actions table, Canada ratification row. Selected cells are Action, Date of Notification/Deposit, Date of Effect, in that order.",
+      "excerpt": "Ratification  |  05/10/2016  |  04/11/2016",
+      "excerpt_sha256": "2383f8aadde1b64e854c6bf30a494bfb0d8bf55cb0a3597337aae9ac38d7eeec"
+    },
+    {
+      "id": "nasa-march",
+      "source": "nasa-catalog",
+      "locator": "Row 09708, Calendar Date and TD of Greatest Eclipse",
+      "excerpt": "2026 Mar 03  11:34:52",
+      "excerpt_sha256": "44fe50036702183bcd534e71707445bd7d4666fec21fff4ef6feb6a6d3a5de02"
+    },
+    {
+      "id": "nasa-march-type",
+      "source": "nasa-catalog",
+      "locator": "Row 09708, Ecl. Type, QSE and Gamma",
+      "excerpt": "T   a-  -0.3765",
+      "excerpt_sha256": "b8ed3ff105e916917d87b5d8458fd8e623659a1883d69a82afbb8673152932e0"
+    },
+    {
+      "id": "nasa-august",
+      "source": "nasa-catalog",
+      "locator": "Next row 09709, Calendar Date and TD of Greatest Eclipse",
+      "excerpt": "2026 Aug 28  04:14:04",
+      "excerpt_sha256": "bf1a702cd0e31a1e7bbd86ca8c506efc70e3a0421212613ebf78fe5c6083d1dc"
+    },
+    {
+      "id": "nasa-august-type",
+      "source": "nasa-catalog",
+      "locator": "Row 09709, Ecl. Type, QSE and Gamma",
+      "excerpt": "P   t-   0.4964",
+      "excerpt_sha256": "f27301d339f33ba0acb83080ea83d75c27e527439a842ed3dc7591b5a5f74082"
+    },
+    {
+      "id": "nasa-february",
+      "source": "nasa-catalog",
+      "locator": "Following row 09710, Calendar Date",
+      "excerpt": "2027 Feb 20",
+      "excerpt_sha256": "0286a6ce33bd0cbd4afdfca910d5f08feb5b304e377c29c1868a64722c08048c"
+    },
+    {
+      "id": "nasa-types",
+      "source": "nasa-key",
+      "locator": "Introduction, first paragraph, eclipse-type key",
+      "excerpt": "N=Penumbral, P=Partial, or T=Total",
+      "excerpt_sha256": "1802bf19b67457e49bab3541d567d9cd40c5e28a36b506fe0a852ead2582ffa8"
+    },
+    {
+      "id": "nasa-scale",
+      "source": "nasa-key",
+      "locator": "Key, column 3 definition, first link",
+      "excerpt": "Dynamical Time (TD)",
+      "excerpt_sha256": "0c94bd128c45b2cff59d0aa7bdbcb010ba1b85c87f7ee131b47154663a0f0f0e"
+    },
+    {
+      "id": "nasa-ut",
+      "source": "nasa-key",
+      "locator": "Key, column 4 definition, linked time scales",
+      "excerpt": "Dynamical Time and Universal Time",
+      "excerpt_sha256": "5717a712974996190f80f48240f6bbb532ef469e99c927908048320f2fe606e5"
+    }
+  ]
+}

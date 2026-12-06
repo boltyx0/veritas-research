@@ -2,3 +2,16 @@ node_modules/
 .runs/
 .private/
 *.tmp
+
+# Local qualification records. Only two synthetic fixtures are used by the public tests.
+qualification/receipts/**
+!qualification/receipts/62ef21d2-f50d-4ebc-bcc5-304bcbc971c9-strict/
+!qualification/receipts/62ef21d2-f50d-4ebc-bcc5-304bcbc971c9-strict/reference-ledger.json
+!qualification/receipts/62ef21d2-f50d-4ebc-bcc5-304bcbc971c9-strict/reference-answer.txt
+docs/NATIVE_*.md
+docs/STRICT_PRODUCT_AUDIT.md
+docs/EXPERIMENTAL_RELEASE.md
+docs/PHASE2_REPORT.md
+docs/PHASE3_REPORT.md
+docs/PHASE4_REPORT.md
+dist/*-0.2.0-rc.[12].zip*

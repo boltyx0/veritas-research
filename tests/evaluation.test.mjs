@@ -61,11 +61,14 @@ test("standalone user and project layouts preserve existing data and remove disc
   for(const parent of ["user","project"]){
     const dest=path.join(dir,parent,".claude","skills");
     const run=action=>spawnSync(process.execPath,[path.join(repo,"tools/standalone.mjs"),action,dest],{encoding:"utf8"});
-    assert.equal(run("install").status,0);assert.notEqual(run("install").status,0);
+    const installed=run("install");assert.equal(installed.status,0,installed.stderr);
+    assert.notEqual(run("install").status,0);
     assert.ok(fs.existsSync(path.join(dest,"research","SKILL.md")));
     fs.writeFileSync(path.join(dest,"research","local-note"),"retained");
-    const updated=JSON.parse(run("update").stdout);
+    const update=run("update");assert.equal(update.status,0,update.stderr);
+    const updated=JSON.parse(update.stdout);
     assert.equal(fs.readFileSync(path.join(updated.previous,"local-note"),"utf8"),"retained");
-    assert.equal(run("remove").status,0);assert.ok(!fs.existsSync(path.join(dest,"research")));
+    const removed=run("remove");assert.equal(removed.status,0,removed.stderr);
+    assert.ok(!fs.existsSync(path.join(dest,"research")));
   }
 });

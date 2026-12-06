@@ -1,7 +1,7 @@
 const decimalPattern = /^(-?)(\d{1,25})(?:\.(\d{1,12}))?$/;
 function decimal(s) {
   const m = decimalPattern.exec(s);
-  if (!m) throw Error("Expected bounded decimal");
+  if (typeof s!=="string" || !m) throw Error("Expected bounded decimal");
   return [BigInt(m[1] + m[2] + (m[3] ?? "")), 10n ** BigInt(m[3]?.length ?? 0)];
 }
 function day(s) {
@@ -26,7 +26,9 @@ function rounded([a,b],places) {
 }
 export function calculate(c) {
   const {op,inputs,unit,places} = c;
-  if (!inputs.length || inputs.length>64) throw Error("Invalid input count");
+  if (!Number.isSafeInteger(places) || places<0 || places>12) throw Error("Invalid rounding precision");
+  if (op!=="fx" && c.rate_date!=null) throw Error("Rate date is only valid for FX");
+  if (!Array.isArray(inputs) || !inputs.length || inputs.length>64) throw Error("Invalid input count");
   if (!["sum","mean"].includes(op) && inputs.length!==2) throw Error("Two inputs required");
   const [a,b] = inputs;
   const same = inputs.every(x=>x.unit===a.unit);
@@ -48,7 +50,10 @@ export function calculate(c) {
       r=mul(x,y); break;
     case "convert": case "fx":
       if (b.unit!==unit+"/"+a.unit) throw Error("Conversion rate units");
-      if (op==="fx") day(c.rate_date);
+      if (op==="fx") {
+        day(c.rate_date);
+        if (y[0]<=0n) throw Error("FX rate must be positive");
+      }
       r=mul(x,y); break;
     case "percent": case "percent_change": case "ratio":
       if (!same || unit!==(op==="ratio"?"ratio":"%")) throw Error("Ratio units");

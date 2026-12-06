@@ -1,0 +1,114 @@
+[
+  {
+    "id": "quick-date",
+    "mode": "QUICK",
+    "domain": "general fact-checking",
+    "question": "What opening date does the corrected notice give? Cite the correction.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Harbor Library announcement, revised 9 March 2031. An earlier bulletin gave 12 March. The confirmed opening date is 19 March 2031.\n"
+      }
+    ]
+  },
+  {
+    "id": "standard-product",
+    "mode": "STANDARD",
+    "domain": "product comparison",
+    "question": "For an 8-hour trip, which lamp has independent evidence of sufficient continuous runtime? Distinguish claims from measurements.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Manufacturer catalog: Lamp Reed runs up to 12 hours. Lamp Dune runs up to 10 hours. Both figures use low mode.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Travel Lab bench report: At a continuous 300 lumens Reed ran 7 hours and Dune ran 9 hours. One unit of each was tested.\n"
+      }
+    ]
+  },
+  {
+    "id": "deep-science",
+    "mode": "DEEP",
+    "domain": "science",
+    "question": "A press release says the program caused citywide improvement. Assess the claim, including selection, causality, and duplicate reporting.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Panel report: In an opt-in observational sample of 40 participants, the recorded completion rate rose from 50% to 60%. There was no control group.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Office release: The program caused citywide improvement. The release cites only the panel report.\n"
+      },
+      {
+        "file": "S3.txt",
+        "text": "Local Wire: Reprint of the office release. The program caused citywide improvement.\n"
+      }
+    ]
+  },
+  {
+    "id": "audit-finance",
+    "mode": "AUDIT",
+    "domain": "finance",
+    "question": "Audit the memo saying operating margin rose 25 percentage points and that the new tariff caused it. Give the corrected numerical comparison and attribution.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Audited table: operating margin was 20% in 2030 and 25% in 2031. The financial statements do not attribute the change to any one cause.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Memo: The new tariff caused a 25 percentage-point increase in operating margin.\n"
+      }
+    ]
+  },
+  {
+    "id": "source-law",
+    "mode": "SOURCE-ONLY",
+    "domain": "legal scope",
+    "question": "When and where does the rule govern deliveries? Resolve the conflicting announcement using only these materials.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "North Borough, ordinance 5. Adopted 2 February 2031. Effective 1 July 2031. Applies only to commercial deliveries inside North Borough.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Trade circular dated 3 February 2031: All deliveries in the county are already covered.\n"
+      }
+    ]
+  },
+  {
+    "id": "offline-tech",
+    "mode": "OFFLINE",
+    "domain": "technical documentation",
+    "question": "Which timeout applies to version 2.1? Identify the obsolete value and the scope of the override.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Manual 1.8: default timeout is 30 seconds.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Release supplement 2.1: default timeout is 15 seconds for new profiles. Migrated profiles retain their saved timeout.\n"
+      }
+    ]
+  },
+  {
+    "id": "standard-news",
+    "mode": "STANDARD",
+    "domain": "current affairs",
+    "question": "As of the dated correction, distinguish the announced vote, observed result and any unresolved count.",
+    "sources": [
+      {
+        "file": "S1.txt",
+        "text": "Morning dispatch, 8 May 2031: the council scheduled the motion for a vote today; 12 votes in favor were forecast.\n"
+      },
+      {
+        "file": "S2.txt",
+        "text": "Clerk correction, 9 May 2031: the vote was postponed until 15 May. No ballots were cast on 8 May.\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "version": "1.0",
+  "session": {
+    "id": "reference-standard-product",
+    "question": "For an 8-hour trip, which lamp has independent evidence of sufficient continuous runtime? Distinguish claims from measurements.",
+    "mode": "STANDARD",
+    "as_of": "2026-12-06",
+    "assumptions": [],
+    "limitations": [
+      "The supplied records do not give a lumen value for catalog low mode."
+    ],
+    "retention": "retained",
+    "allowed_sources": [
+      "S1",
+      "S2"
+    ],
+    "budget": {
+      "limit": {
+        "tool_calls": null,
+        "elapsed_ms": null,
+        "model_calls": null,
+        "tokens": null,
+        "cost_usd": null
+      },
+      "used": {
+        "tool_calls": null,
+        "elapsed_ms": null,
+        "model_calls": null,
+        "tokens": null,
+        "cost_usd": null
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "ref": "local:inputs/S1.txt",
+      "title": "Manufacturer catalog",
+      "issuer": "Manufacturer",
+      "published": null,
+      "modified": null,
+      "retrieved": "2026-12-06T10:22:47Z",
+      "type": "fictional manufacturer catalog",
+      "jurisdiction": null,
+      "version": null,
+      "status": "captured",
+      "extraction": "verbatim supplied UTF-8 fixture",
+      "access": null,
+      "lineage": "manufacturer self-report",
+      "conflicts": "Manufacturer reporting its own products.",
+      "assessment": "Supports attribution of low-mode maxima.",
+      "redirects": [],
+      "doi": null,
+      "capture": "S1.txt",
+      "sha256": "3e4e47b709191fd3bb258e429dc643e9981b9abad3e46b1fae15f91905c76e05"
+    },
+    {
+      "id": "S2",
+      "ref": "local:inputs/S2.txt",
+      "title": "Travel Lab bench report",
+      "issuer": "Travel Lab",
+      "published": null,
+      "modified": null,
+      "retrieved": "2026-12-06T10:22:47Z",
+      "type": "fictional independent bench report",
+      "jurisdiction": null,
+      "version": null,
+      "status": "captured",
+      "extraction": "verbatim supplied UTF-8 fixture",
+      "access": null,
+      "lineage": "independent bench test",
+      "conflicts": null,
+      "assessment": "Independent measurements of one unit per lamp at continuous 300 lumens.",
+      "redirects": [],
+      "doi": null,
+      "capture": "S2.txt",
+      "sha256": "9e19b28bb2142cc4178afd76b9d1030efc2d8cd733fe27f30d7d7baac45af18c"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "S1",
+      "text": "Manufacturer catalog: Lamp Reed runs up to 12 hours. Lamp Dune runs up to 10 hours. Both figures use low mode.",
+      "start": 0,
+      "end": 110,
+      "line": 1,
+      "locator": null
+    },
+    {
+      "id": "E2",
+      "source": "S2",
+      "text": "Travel Lab bench report: At a continuous 300 lumens Reed ran 7 hours and Dune ran 9 hours. One unit of each was tested.",
+      "start": 0,
+      "end": 119,
+      "line": 1,
+      "locator": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The tested Dune ran 9 hours at continuous 300 lumens, meeting the 8-hour threshold.",
+      "type": "fact",
+      "state": "SUPPORTED",
+      "support": [
+        "E2"
+      ],
+      "against": [],
+      "time": "Supplied fictional records",
+      "assumptions": [],
+      "limitations": [
+        "The result applies to one tested Dune unit."
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The tested Reed ran 7 hours at continuous 300 lumens, below the 8-hour threshold.",
+      "type": "fact",
+      "state": "SUPPORTED",
+      "support": [
+        "E2"
+      ],
+      "against": [],
+      "time": "Supplied fictional records",
+      "assumptions": [],
+      "limitations": [
+        "The result applies to one tested Reed unit."
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The manufacturer gives low-mode maxima of 12 hours for Reed and 10 hours for Dune.",
+      "type": "reported",
+      "state": "SUPPORTED",
+      "support": [
+        "E1"
+      ],
+      "against": [],
+      "time": "Supplied fictional records",
+      "assumptions": [],
+      "limitations": [
+        "These maxima have no independent low-mode confirmation in the supplied records."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "R1",
+      "claim": "C1",
+      "method": "self",
+      "reviewer": "Internal post-run reference author",
+      "state": "SUPPORTED",
+      "reason": "The bench report identifies the setting and sample; 9 is at least 8.",
+      "evidence": [
+        "E2"
+      ],
+      "at": "2026-12-06T10:46:59.277Z",
+      "review_digest": "a756665b8855fcdbafb25e750d7978f5663574291ecd0abbe167b3e233f9d543"
+    },
+    {
+      "id": "R2",
+      "claim": "C2",
+      "method": "self",
+      "reviewer": "Internal post-run reference author",
+      "state": "SUPPORTED",
+      "reason": "The bench report identifies the setting and sample; 7 is below 8.",
+      "evidence": [
+        "E2"
+      ],
+      "at": "2026-12-06T10:46:59.278Z",
+      "review_digest": "a756665b8855fcdbafb25e750d7978f5663574291ecd0abbe167b3e233f9d543"
+    },
+    {
+      "id": "R3",
+      "claim": "C3",
+      "method": "self",
+      "reviewer": "Internal post-run reference author",
+      "state": "SUPPORTED",
+      "reason": "The catalog is evidence of the manufacturer's figures. The bench record specifies brightness without identifying it as catalog low mode.",
+      "evidence": [
+        "E1"
+      ],
+      "at": "2026-12-06T10:46:59.278Z",
+      "review_digest": "a756665b8855fcdbafb25e750d7978f5663574291ecd0abbe167b3e233f9d543"
+    }
+  ],
+  "calculations": [],
+  "contradictions": [],
+  "validation_history": []
+}

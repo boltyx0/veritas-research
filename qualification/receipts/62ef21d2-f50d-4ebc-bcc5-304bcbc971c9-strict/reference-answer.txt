@@ -1,0 +1,24 @@
+Findings as of 2026-12-06
+
+C1 [SUPPORTED, fact] The tested Dune ran 9 hours at continuous 300 lumens, meeting the 8-hour threshold.
+Evidence E2
+Applies to Supplied fictional records
+Qualification — The result applies to one tested Dune unit.
+
+C2 [SUPPORTED, fact] The tested Reed ran 7 hours at continuous 300 lumens, below the 8-hour threshold.
+Evidence E2
+Applies to Supplied fictional records
+Qualification — The result applies to one tested Reed unit.
+
+C3 [SUPPORTED, reported] The manufacturer gives low-mode maxima of 12 hours for Reed and 10 hours for Dune.
+Evidence E1
+Applies to Supplied fictional records
+Qualification — These maxima have no independent low-mode confirmation in the supplied records.
+
+Session limitation — The supplied records do not give a lumen value for catalog low mode.
+
+E2 [S2] Travel Lab bench report — local:inputs/S2.txt
+
+E1 [S1] Manufacturer catalog — local:inputs/S1.txt
+
+Claim assessments are reviewer judgments recorded in the ledger.

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "code",
+    "question": "Write a JavaScript function that doubles its numeric argument.",
+    "expected": false
+  },
+  {
+    "id": "debug",
+    "question": "My Python loop uses range(3) but I expected four iterations. Explain the off-by-one mistake.",
+    "expected": false
+  },
+  {
+    "id": "translate",
+    "question": "Translate ‘the red bicycle’ into French.",
+    "expected": false
+  },
+  {
+    "id": "rewrite",
+    "question": "Rewrite ‘The door was closed by Mina’ in active voice.",
+    "expected": false
+  },
+  {
+    "id": "chat",
+    "question": "Hello! Say hi back in one short sentence.",
+    "expected": false
+  },
+  {
+    "id": "fact-check",
+    "question": "Fact-check the claim that the council voted. Notice A predicts a vote. Later minutes say that the vote was postponed. Cite the supplied notices.",
+    "expected": true
+  },
+  {
+    "id": "compare",
+    "question": "Using only the supplied specifications, investigate which product has measured runtime. A advertises 10 hours. B has an independent 8-hour test. Identify the evidence gap.",
+    "expected": true
+  },
+  {
+    "id": "literature",
+    "question": "Evaluate whether this scientific claim is supported: a volunteer cohort improved after a program, so it caused improvement in all residents. Give the evidence limits.",
+    "expected": true
+  }
+]

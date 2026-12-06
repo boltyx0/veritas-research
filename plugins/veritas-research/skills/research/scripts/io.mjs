@@ -75,11 +75,12 @@ export function assertSchema(value, schema, path = "$") {
   }
   if (type === "array") {
     if (value.length > schema.maxItems) fail("too many entries");
+    if (value.length < schema.minItems) fail("too few entries");
     if (schema.uniqueItems && new Set(value).size !== value.length) fail("duplicate entries");
     value.forEach((v,i)=>assertSchema(v,schema.items,path+"["+i+"]"));
   }
   if (type === "number" && (!Number.isFinite(value) || value < schema.minimum || value > schema.maximum))
     fail("numeric range");
-  if (type === "string" && (!value.trim() || value.length > (schema.maxLength ?? Infinity) ||
+  if (type === "string" && (!value.trim() || (value.length > (schema.maxLength ?? Infinity) && [...value].length > schema.maxLength) ||
       (schema.pattern && !new RegExp(schema.pattern).test(value)))) fail("invalid string");
 }

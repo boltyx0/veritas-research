@@ -16,9 +16,17 @@ function run(label,args,project){
   if(p.status!==0){process.exitCode=1;report.steps.at(-1).error=(p.stderr??"").slice(-2000);}
 }
 run("packaging checks",["tools/check.mjs"],s=>s.trim());
-run("regressions and corpus",["--test","--test-reporter=tap","tests/*.test.mjs","evals/data/integrity.test.mjs"],s=>({
-  tail:s.split(/\r?\n/).filter(l=>/^# (tests|suites|pass|fail|cancelled|skipped|duration_ms) /.test(l)),failures:s.split(/\r?\n/).filter(l=>/^not ok/.test(l))
-}));
+run("regressions and corpus",["--test","--test-reporter=tap","tests/*.test.mjs","evals/data/integrity.test.mjs"],output=>{
+  const lines=output.split(/\r?\n/);
+  const failures=[];
+  for(let i=0;i<lines.length;i++){
+    if(!lines[i].startsWith("not ok "))continue;
+    const detail=[lines[i]];
+    for(let j=i+1;j<lines.length && /^\s/.test(lines[j]);j++)detail.push(lines[j]);
+    failures.push(detail.join("\n"));
+  }
+  return {tail:lines.filter(l=>/^# (tests|suites|pass|fail|cancelled|skipped|duration_ms) /.test(l)),failures};
+});
 run("integrity controls",["benchmarks/integrity.mjs"],s=>{
   const r=JSON.parse(s);return {revision:r.revision,arms:Object.fromEntries(Object.entries(r.results).map(([k,v])=>[k,{matched:v.matched,cases:v.cases,ms:v.elapsed_ms}]))};
 });

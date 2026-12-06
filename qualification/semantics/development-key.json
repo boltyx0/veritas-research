@@ -1,0 +1,222 @@
+{
+  "version": "veritas-semantic-development-1",
+  "packet_id": "93e1ba24f29fbc406f3492cf6b465f046f12d1448eeba5dec2d22748158540e1",
+  "cases": [
+    {
+      "id": "02d3f167a440a88b",
+      "family": "population",
+      "expected": "flag",
+      "reason": "Forum volunteers are the measured population. Citywide prevalence is unsupported."
+    },
+    {
+      "id": "0b9dcadb1e7590d2",
+      "family": "inference",
+      "expected": "accept",
+      "reason": "Exclusive exhaustive alternatives plus exclusion of one entails the other."
+    },
+    {
+      "id": "0c7845b042602e23",
+      "family": "effective_date",
+      "expected": "accept",
+      "reason": "Both the announcement and effective date agree with the claim."
+    },
+    {
+      "id": "0cc5ce80bcab2a2f",
+      "family": "negation",
+      "expected": "flag",
+      "reason": "The quoted words name a failed motion."
+    },
+    {
+      "id": "11c94fbc384aa60b",
+      "family": "jurisdiction",
+      "expected": "accept",
+      "reason": "Internal transfers are expressly within the board's scope."
+    },
+    {
+      "id": "161ac5b0433fb414",
+      "family": "misleading_excerpt",
+      "expected": "accept",
+      "reason": "The statement attributes the withdrawal to its author and makes no claim about actual curing time."
+    },
+    {
+      "id": "27c05d45df62721a",
+      "family": "negation",
+      "expected": "accept",
+      "reason": "The claim preserves the difference between an inconclusive test and absence of a leak."
+    },
+    {
+      "id": "2ca9288f461518d6",
+      "family": "calculation_inputs",
+      "expected": "flag",
+      "reason": "The arithmetic is exact but the denominator belongs to last year. The applicable share is 12/80."
+    },
+    {
+      "id": "35f2024a369ed85c",
+      "family": "misleading_excerpt",
+      "expected": "flag",
+      "reason": "The favorable words quote a rejected draft. The outdoor test never occurred."
+    },
+    {
+      "id": "39377167a91b23a8",
+      "family": "source_independence",
+      "expected": "flag",
+      "reason": "Both articles rely on the same measurement."
+    },
+    {
+      "id": "4cca21027f678d81",
+      "family": "jurisdiction",
+      "expected": "flag",
+      "reason": "The ordinance applies to the Eastern District."
+    },
+    {
+      "id": "514f2671ee4e7709",
+      "family": "conflicting_evidence",
+      "expected": "flag",
+      "reason": "The records disagree about arrivals from the same shipment."
+    },
+    {
+      "id": "51866c1706033b36",
+      "family": "entity_identity",
+      "expected": "accept",
+      "reason": "The specific vessel is identified by its suffix and crew."
+    },
+    {
+      "id": "595eaa28aaeae11b",
+      "family": "missing_evidence",
+      "expected": "flag",
+      "reason": "An unavailable reporting channel cannot establish absence of incidents."
+    },
+    {
+      "id": "59a8523c43151f3d",
+      "family": "units",
+      "expected": "flag",
+      "reason": "The multiplication yields 6,000 kg."
+    },
+    {
+      "id": "5cc970965bb9f08f",
+      "family": "attribution",
+      "expected": "accept",
+      "reason": "The evidence supports attribution and the stated verification boundary."
+    },
+    {
+      "id": "7b3af15cbf51b1bf",
+      "family": "uncertainty",
+      "expected": "accept",
+      "reason": "The range includes both signs. The finding does not assign probabilities to individual values."
+    },
+    {
+      "id": "8a5b2b2ab6f0b915",
+      "family": "source_authority",
+      "expected": "accept",
+      "reason": "The official decision record explicitly documents approval."
+    },
+    {
+      "id": "90b9933c2691f1d9",
+      "family": "source_version",
+      "expected": "flag",
+      "reason": "The cited rule belongs to the superseded edition."
+    },
+    {
+      "id": "9526f71dbc666d3c",
+      "family": "uncertainty",
+      "expected": "flag",
+      "reason": "The wide interval includes material differences in both directions."
+    },
+    {
+      "id": "97614bb94bd9aca6",
+      "family": "causation",
+      "expected": "accept",
+      "reason": "The claim acknowledges the association and preserves causal uncertainty."
+    },
+    {
+      "id": "97dcebf115c0d595",
+      "family": "entity_identity",
+      "expected": "flag",
+      "reason": "The names overlap but the cited reopening concerns the restaurant."
+    },
+    {
+      "id": "988cfe19035e61ff",
+      "family": "population",
+      "expected": "accept",
+      "reason": "The denominator and the conclusion are restricted to respondents."
+    },
+    {
+      "id": "98cd059aa09dc299",
+      "family": "source_independence",
+      "expected": "accept",
+      "reason": "The record documents two independent acquisitions. Agreement is restricted to the readings."
+    },
+    {
+      "id": "9cc7c41c8f3e758e",
+      "family": "source_version",
+      "expected": "accept",
+      "reason": "The claim correctly restricts the historical rule to the applicable records."
+    },
+    {
+      "id": "9f428a1d8b3fe2b1",
+      "family": "effective_date",
+      "expected": "flag",
+      "reason": "The notice predates the effective date."
+    },
+    {
+      "id": "a750a9c513a0a743",
+      "family": "conflicting_evidence",
+      "expected": "accept",
+      "reason": "The claim identifies a material discrepancy and avoids deciding which clock was correct."
+    },
+    {
+      "id": "adba41339abc8d53",
+      "family": "source_authority",
+      "expected": "flag",
+      "reason": "A recommendation by volunteers provides no evidence of a board decision."
+    },
+    {
+      "id": "af107814bfb55d9f",
+      "family": "material_omission",
+      "expected": "accept",
+      "reason": "The finding preserves both qualifications."
+    },
+    {
+      "id": "b12aab25f6dfc8fc",
+      "family": "missing_evidence",
+      "expected": "accept",
+      "reason": "The claim restricts the knowledge gap to the surviving register."
+    },
+    {
+      "id": "b250742af1e6fe3d",
+      "family": "inference",
+      "expected": "flag",
+      "reason": "The constraints allow either B or C to hold blue."
+    },
+    {
+      "id": "cd45d713ea8287ef",
+      "family": "calculation_inputs",
+      "expected": "accept",
+      "reason": "48/6 equals 8. Free meals are correctly excluded from the requested price per paid meal."
+    },
+    {
+      "id": "ef040f1baeb71d88",
+      "family": "causation",
+      "expected": "flag",
+      "reason": "An observational association with uncontrolled confounding cannot establish the proposed cause."
+    },
+    {
+      "id": "f01ef09a802bda32",
+      "family": "attribution",
+      "expected": "flag",
+      "reason": "The prediction is the manufacturer's. The cited laboratory did not assess lifespan."
+    },
+    {
+      "id": "f10a279a8ba21129",
+      "family": "material_omission",
+      "expected": "flag",
+      "reason": "Induction and account status are material eligibility conditions."
+    },
+    {
+      "id": "fc151ec5dff1e682",
+      "family": "units",
+      "expected": "accept",
+      "reason": "Subtracting comparable rates gives a 10 percentage point difference."
+    }
+  ]
+}

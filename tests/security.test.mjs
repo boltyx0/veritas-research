@@ -41,8 +41,12 @@ test("uncaptured source cannot supply an exact quote and unknown provenance stay
   assert.match(verify(l,path.join(skill,"examples")).issues[0],/unavailable/);
 });
 test("genuine unresolved conflict survives strict report validation",()=>{
-  const l=original();l.evidence.push({...l.evidence[0],id:"E2"});
-  Object.assign(l.claims[0],{type:"reported",state:"PARTIALLY_SUPPORTED",against:["E2"]});
+  const l=original(),root=path.join(skill,"examples");
+  const source=fs.readFileSync(path.join(root,l.sources[0].capture),"utf8");
+  const text="The panel excluded postal submissions.",start=source.indexOf(text);
+  l.evidence.push({...l.evidence[0],id:"E2",start,end:start+text.length,line:3,text});
+  Object.assign(l.claims[0],{text:"The panel counted completed forms across all submission channels.",type:"reported",state:"PARTIALLY_SUPPORTED",against:["E2"]});
+  l.calculations=[];
   l.contradictions.push({id:"D1",claim:"C1",evidence:["E2"],disposition:"open",reason:"Fixture tests links and states only."});
   Object.assign(l.reviews[0],{evidence:["E1","E2"],state:"PARTIALLY_SUPPORTED",review_digest:reviewDigest(l)});
   assert.equal(verify(l,path.join(skill,"examples")).mechanical,"PASS");

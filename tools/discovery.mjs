@@ -6,7 +6,8 @@ import {fileURLToPath} from "node:url";
 import {spawnSync} from "node:child_process";
 const plugin=fileURLToPath(new URL("../plugins/veritas-research",import.meta.url));
 const src=path.join(plugin,"skills","research");
-const archive=fileURLToPath(new URL("../dist/veritas-research-0.1.0.zip",import.meta.url));
+const meta=JSON.parse(fs.readFileSync(path.join(plugin,".claude-plugin/plugin.json")));
+const archive=fileURLToPath(new URL("../dist/"+meta.name+"-"+meta.version+".zip",import.meta.url));
 const rows=[];
 for(const kind of ["plugin-dir",...(fs.existsSync(archive)?["plugin-zip"]:[]),"user-skill","project-skill"]){
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),"veritas-discovery-"));

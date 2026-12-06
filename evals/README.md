@@ -4,6 +4,8 @@ The frozen trial measures research from a supplied packet. It controls access to
 
 ## Configurations
 
+Phase 2 preserves the original corpus, keys and preregistration. The revised runner checkpoints dispatch before each invocation and records returned usage before starting the next. The scorer reports missing and unfinished slots and unknown charges. Model integration tests use synthetic events. The installed-product qualification, public semantic probe and private holdout protocol have separate inputs and outcomes. [Adapter audit](../docs/PHASE2_EVAL_AUDIT.md) · [Native track](../qualification/native/README.md) · [Sealed holdout protocol](../qualification/semantics/HOLDOUT.md)
+
 | Arm | Intervention | Experimental boundary |
 |---|---|---|
 | A | Claude Code print session with the common task and output envelope | No research skill or grounding prompt. Restricted tools match the other arms. |

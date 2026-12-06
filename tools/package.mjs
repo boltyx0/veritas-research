@@ -7,6 +7,9 @@ import {createHash} from "node:crypto";
 const repo=fileURLToPath(new URL("../",import.meta.url)),plugin=path.join(repo,"plugins/veritas-research");
 const meta=JSON.parse(fs.readFileSync(path.join(plugin,".claude-plugin/plugin.json")));
 const dist=path.join(repo,"dist"),name=meta.name+"-"+meta.version+".zip",dst=path.join(dist,name);
+const verifyOnly=process.argv[2]==="--verify";
+if(process.argv.length>(verifyOnly?3:2))throw Error("Use package.mjs [--verify]");
+if(verifyOnly && (!fs.existsSync(dst) || !fs.existsSync(dst+".sha256")))throw Error("Verification requires an existing ZIP and checksum");
 const tool=["bsdtar","tar"].find(t=>spawnSync(t,["--version"],{encoding:"utf8"}).stdout?.includes("bsdtar"));
 if(!tool)throw Error("Building a ZIP requires bsdtar (the tar command on recent Windows and macOS); directory installation needs no archive tool");
 fs.mkdirSync(dist,{recursive:true});
@@ -39,7 +42,10 @@ try{
   if(JSON.stringify(entries)!==JSON.stringify(members))throw Error("Archive inventory mismatch");
   for(const f of entries)if(!tar("-xOf",archive,f).equals(fs.readFileSync(path.join(plugin,f))))throw Error("Packaged content differs: "+f);
   const bytes=fs.readFileSync(archive),hash=createHash("sha256").update(bytes).digest("hex");
+  const checksum=hash+"  "+name+"\n",sidecar=dst+".sha256";
+  if(fs.existsSync(sidecar) && fs.readFileSync(sidecar,"utf8").replaceAll("\r\n","\n")!==checksum)
+    throw Error("Archive checksum disagrees with existing sidecar; preserve and investigate the mismatch");
   if(!exists)fs.copyFileSync(archive,dst,fs.constants.COPYFILE_EXCL);
-  fs.writeFileSync(dst+".sha256",hash+"  "+name+"\n");
+  if(!verifyOnly && !fs.existsSync(sidecar))fs.writeFileSync(sidecar,checksum,{flag:"wx"});
   console.log(JSON.stringify({archive:name,files:entries.length,sha256:hash}));
 }finally{fs.rmSync(stage,{recursive:true,force:true});}

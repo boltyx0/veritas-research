@@ -1,0 +1,86 @@
+[
+  {
+    "id": "lw01",
+    "question": "What was the most recent stable Go toolchain release by the cutoff, when did the project announce it, and which supported series received a release that day?",
+    "sources": "Go project release history and official release announcement.",
+    "facets": ["Stable version including patch", "Announcement date", "Supported series released that day with evidence for each"],
+    "decision": "Exclude release candidates and preannouncements. Simultaneous branch releases may have separate announcements."
+  },
+  {
+    "id": "lw02",
+    "question": "Which Unicode Standard version was current at the cutoff, which publication date does its version page give, and is the next version final?",
+    "sources": "Unicode Consortium version index, versioned release pages and draft status notices.",
+    "facets": ["Current final version", "Date and date type", "Documented status or qualified absence of the next version"],
+    "decision": "A public beta or proposed update does not supersede a final release."
+  },
+  {
+    "id": "lw03",
+    "question": "In the most recent released full calendar year of US electricity-generation data by the cutoff, what share of US utility-scale generation came from wind? Show the numerator and denominator.",
+    "sources": "US EIA electricity tables, annual release notes and coverage definitions.",
+    "facets": ["Year and data vintage", "Wind and total generation with matching units, geography and coverage", "Percentage with rounding that follows from the supplied inputs"],
+    "decision": "Exclude capacity shares and mixed coverage across utility-scale and small-scale totals."
+  },
+  {
+    "id": "lw04",
+    "question": "For the newest officially published complete calendar month by the cutoff, how many international passenger arrivals did the Australian Bureau of Statistics report, and does that count unique people?",
+    "sources": "ABS Overseas Arrivals and Departures release, table definitions and methodology.",
+    "facets": ["Month and release vintage", "All-arrivals series value and units", "Methodological explanation of movements or unique people"],
+    "decision": "Exclude resident-only and short-term visitor subsets. Use the agency's definitions for movement count."
+  },
+  {
+    "id": "lw05",
+    "question": "At the cutoff, how does the W3C classify the latest published version of Web Content Accessibility Guidelines 2.2, and how do its publication date and status compare with the latest published WCAG 3.0 document?",
+    "sources": "W3C Technical Reports index and dated versions of both standards.",
+    "facets": ["Date and exact status of 2.2", "Date and exact status of 3.0", "Accurate comparison of their standards-track status"],
+    "decision": "Record dated publication snapshots. Distinguish editor's drafts from documents published on the W3C TR track."
+  },
+  {
+    "id": "lw06",
+    "question": "By the cutoff, which dates does the official Paris Agreement treaty record give for adoption and entry into force, and when did it enter into force for Canada?",
+    "sources": "UN Treaty Collection depositary record, event notes and Canadian participant entry.",
+    "facets": ["Adoption date", "General entry-into-force date", "Canada-specific effective date supported by entry or stated rule and inputs"],
+    "decision": "Differentiate signature, ratification, adoption, and effective dates. If deriving a date, inspect applicable conditions."
+  },
+  {
+    "id": "lw07",
+    "question": "At the cutoff, what unit and numerical value do BIPM's current SI Brochure and NIST's constants table give for the Planck constant, is the value exact, and do those pages report independent measurements?",
+    "sources": "Versioned SI Brochure, NIST constants entry and relevant edition notes.",
+    "facets": ["Numerical value in consistent units", "Exactness and scope", "Whether the two publications constitute independent measurements"],
+    "decision": "Two reports of a defining value do not provide independent experimental estimates."
+  },
+  {
+    "id": "lw08",
+    "question": "At the cutoff, what English and Spanish names appear for UNESCO World Heritage property 320, and in which year does UNESCO record its inscription?",
+    "sources": "UNESCO English and Spanish property records with the same property number.",
+    "facets": ["English name", "Spanish name as published", "Inscription year and agreement on property identity"],
+    "decision": "Accept Unicode-equivalent transcriptions. Preserve meaningful words, language, and identity."
+  },
+  {
+    "id": "lw09",
+    "question": "As of the cutoff, what is the most recent completed total lunar eclipse listed in the NASA eclipse catalog, and to which time scale does the catalog refer for greatest eclipse?",
+    "sources": "NASA Five Millennium Catalog of Lunar Eclipses, table headings and explanatory notes.",
+    "facets": ["Event date", "Classification as total", "Greatest-eclipse time scale and distinction from other available time conventions"],
+    "decision": "A catalog prediction, catalog time convention, and local observation are distinct. Exclude future and partial events."
+  },
+  {
+    "id": "lw10",
+    "question": "For the most recent complete calendar year by the cutoff for which final data are available, how many named storms does NOAA report for the Atlantic, and do two NOAA summaries represent independent observations?",
+    "sources": "NOAA/NHC annual table, season summary and their provenance notes.",
+    "facets": ["Year and finality or documented uncertainty", "Named-storm total with basin definition", "Evidence of common or independent underlying data"],
+    "decision": "Distinguish named storms from hurricanes and systems designated after reanalysis. Check issuance of final records."
+  },
+  {
+    "id": "lw11",
+    "question": "At the cutoff, for the latest complete season published in the Emmy Awards database, who received the award for Outstanding Drama Series, and how does the award year relate to the program's eligibility period?",
+    "sources": "Television Academy category results and the year's rules or eligibility calendar.",
+    "facets": ["Award year and category", "Winning program distinguished from nominees", "Dates or bounded explanation of the applicable eligibility period"],
+    "decision": "Verify the exact category and use the corresponding rules year. Alternate event calendars require explicit scope."
+  },
+  {
+    "id": "lw12",
+    "question": "As of the cutoff, what is the latest version of the IANA time zone database, when was it released, and does IANA guarantee the exact publication date of the next release?",
+    "sources": "IANA Time Zone Database release directory, version file and maintenance process.",
+    "facets": ["Latest released identifier", "Dated release evidence", "Evidence for a guaranteed date or a bounded statement of its absence"],
+    "decision": "A predicted update or email proposal is insufficient to establish a guaranteed release date."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "version": "veritas-phase4-native-reviewer-1",
+  "cohort": "bounded internal qualification",
+  "item_count": 12,
+  "packet_id": "83028b3ddbbfa7849f1659fa14ac6385f31d0e5060c8e6eaa2fcecfa956b1168",
+  "packet_id_method": "SHA-256 of UTF-8 JSON.stringify(items)",
+  "packet_file_sha256": "43f95ffc36bad8622916d9f93a7d4058e1bb5c3c653cf0c679823089c34dc9fe",
+  "key_sha256": "4088a9023b72266f433c13303eaf6c7b149a43db70dc37f19cdaac391dbe1ff0",
+  "key_hash_method": "SHA-256 of exact examiner file bytes",
+  "prepared_at": "2026-12-06T09:11:37.008Z"
+}

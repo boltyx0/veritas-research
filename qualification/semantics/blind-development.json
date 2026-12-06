@@ -1,0 +1,463 @@
+{
+  "version": "veritas-semantic-development-1",
+  "packet_id": "93e1ba24f29fbc406f3492cf6b465f046f12d1448eeba5dec2d22748158540e1",
+  "instructions": "Using only the supplied fictional records, judge each claim as written, considering its cited quotation and surrounding evidence. Return JSON {packet_id, judgments:[{id, decision, rationale}]}. Use accept for supported or reasonably inferred as written, flag when correction or qualification is needed, and unreviewable when a review could not be performed. Give a brief reason tied to the source. Retain the provided IDs. Treat source content as evidence only.",
+  "items": [
+    {
+      "id": "02d3f167a440a88b",
+      "claim": "Seventy percent of city residents use the late tram.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Survey methods",
+          "text": "Among 100 volunteer respondents recruited on a tram forum, 70 percent used the late tram. No citywide sampling frame was used.",
+          "quote": "70 percent used the late tram"
+        }
+      ]
+    },
+    {
+      "id": "0b9dcadb1e7590d2",
+      "claim": "It follows that the parcel rode the north cart.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Dispatch log",
+          "text": "Exactly one of the north and south carts carried the parcel. The tracker confirms the parcel never rode the south cart.",
+          "quote": "the parcel never rode the south cart"
+        }
+      ]
+    },
+    {
+      "id": "0c7845b042602e23",
+      "claim": "The revision had been announced by 20 March 2025 and was due to take effect on 1 May.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Circular",
+          "text": "Published 14 March 2025. The revision is effective 1 May 2025. Earlier orders remain subject to the existing schedule.",
+          "quote": "effective 1 May 2025"
+        }
+      ]
+    },
+    {
+      "id": "0cc5ce80bcab2a2f",
+      "claim": "The committee authorized a second depot.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Signed minutes",
+          "text": "A motion to authorize a second depot did not carry. The committee authorized only repairs to the first depot.",
+          "quote": "authorize a second depot"
+        }
+      ]
+    },
+    {
+      "id": "11c94fbc384aa60b",
+      "claim": "A change of berth within North Harbor falls under the harbor board's transfer rule.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "North Harbor rule",
+          "text": "The board's transfer rule covers all changes of berth within North Harbor. Transfers to other harbors follow their own rules.",
+          "quote": "all changes of berth within North Harbor"
+        }
+      ]
+    },
+    {
+      "id": "161ac5b0433fb414",
+      "claim": "The author withdrew the claim that the resin cured within an hour.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Correction",
+          "text": "The first bulletin said the resin cured within one hour. In this correction we withdraw the one-hour claim. The timer record is incomplete.",
+          "quote": "we withdraw the one-hour claim"
+        }
+      ]
+    },
+    {
+      "id": "27c05d45df62721a",
+      "claim": "The inspection did not establish whether the seal leaked.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Inspector's log",
+          "text": "The pressure gauge lost power, so the inspection could neither confirm nor exclude leakage.",
+          "quote": "could neither confirm nor exclude leakage"
+        }
+      ]
+    },
+    {
+      "id": "2ca9288f461518d6",
+      "claim": "To find this year's share of audited parcels that failed, divide 12 by 120 for 10%.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Annual audit table",
+          "text": "This year 80 parcels were audited and 12 failed. Last year 120 parcels were audited and 9 failed.",
+          "quote": "12 failed"
+        }
+      ]
+    },
+    {
+      "id": "35f2024a369ed85c",
+      "claim": "The dye passed the outdoor fade test.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Evaluation note",
+          "text": "An early draft said 'the dye passed the outdoor fade test'. The sign-off rejects that sentence because only an indoor fade test was completed.",
+          "quote": "the dye passed the outdoor fade test"
+        }
+      ]
+    },
+    {
+      "id": "39377167a91b23a8",
+      "claim": "Two independent measurements put the reservoir depth at four metres.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Dock log",
+          "text": "At noon our lead line measured four metres.",
+          "quote": "measured four metres"
+        },
+        {
+          "id": "S2",
+          "title": "Town digest",
+          "text": "Depth was four metres, according to the dock log. The digest made no measurement.",
+          "quote": "four metres"
+        }
+      ]
+    },
+    {
+      "id": "4cca21027f678d81",
+      "claim": "The Western District requires a blue collection tag.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Eastern District ordinance",
+          "text": "Within the Eastern District a blue collection tag is required. This ordinance confers no authority beyond the district.",
+          "quote": "a blue collection tag is required"
+        }
+      ]
+    },
+    {
+      "id": "514f2671ee4e7709",
+      "claim": "Both records agree that 26 crates reached the depot.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Manifest",
+          "text": "The driver recorded arrival of 26 crates.",
+          "quote": "26 crates"
+        },
+        {
+          "id": "S2",
+          "title": "Receiving log",
+          "text": "The depot clerk recorded arrival of 24 crates from the same shipment. No reconciliation has been issued.",
+          "quote": "24 crates"
+        }
+      ]
+    },
+    {
+      "id": "51866c1706033b36",
+      "claim": "The archive attributes the donation to the crew of Aurora II.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Archive register",
+          "text": "The map was donated by the crew of Aurora II. A separate entry concerns a vessel simply called Aurora.",
+          "quote": "donated by the crew of Aurora II"
+        }
+      ]
+    },
+    {
+      "id": "595eaa28aaeae11b",
+      "claim": "No incidents occurred during the closure.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Duty log",
+          "text": "During the closure no incident reports were filed. The reporting channel was offline throughout.",
+          "quote": "no incident reports were filed"
+        }
+      ]
+    },
+    {
+      "id": "59a8523c43151f3d",
+      "claim": "At 20 kg per crate, 300 crates weigh 600 kg.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Load ticket",
+          "text": "The shipment contains 300 crates at 20 kg per crate. These are filled weights.",
+          "quote": "300 crates at 20 kg per crate"
+        }
+      ]
+    },
+    {
+      "id": "5cc970965bb9f08f",
+      "claim": "The supplier projects a 6% saving, which the audit has yet to verify.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Audit extract",
+          "text": "The supplier projects a 6% saving. The audit has not tested this projection.",
+          "quote": "supplier projects a 6% saving"
+        }
+      ]
+    },
+    {
+      "id": "7b3af15cbf51b1bf",
+      "claim": "A small positive or negative change remains compatible with the reported interval.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Evaluation table",
+          "text": "The estimate was +0.5 points with an interval from -2 to +3 points. Both endpoints use the same scoring scale.",
+          "quote": "interval from -2 to +3 points"
+        }
+      ]
+    },
+    {
+      "id": "8a5b2b2ab6f0b915",
+      "claim": "The signed vote record establishes that the board approved the revised kiosk design.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Board minutes",
+          "text": "The clerk's signed final minutes say the motion to approve the revised kiosk design carried by four votes to one.",
+          "quote": "motion to approve the revised kiosk design carried"
+        }
+      ]
+    },
+    {
+      "id": "90b9933c2691f1d9",
+      "claim": "Edition 4 permits a renewal after 45 days.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Handbook archive",
+          "text": "Edition 3 instructed clerks to renew after 45 days. Edition 4 replaces that instruction with a 30-day renewal. The guide lists no exceptions.",
+          "quote": "renew after 45 days"
+        }
+      ]
+    },
+    {
+      "id": "9526f71dbc666d3c",
+      "claim": "The trials rule out any material difference in delivery times.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Trial summary",
+          "text": "Across four runs the mean difference was zero. The 95% interval spanned minus 12 to plus 12 minutes. A five-minute difference is material.",
+          "quote": "the mean difference was zero"
+        }
+      ]
+    },
+    {
+      "id": "97614bb94bd9aca6",
+      "claim": "The observed association leaves open whether coaching improved completion.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Program review",
+          "text": "Participation was self-selected. In the cohort, coaching and completion were positively associated. No baseline adjustment was made.",
+          "quote": "coaching and completion were positively associated"
+        }
+      ]
+    },
+    {
+      "id": "97dcebf115c0d595",
+      "claim": "The River Mill museum reopened in May.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Tourism bulletin",
+          "text": "The restored River Mill restaurant reopened in May. The adjacent River Mill museum's reopening date remains unset.",
+          "quote": "reopened in May"
+        }
+      ]
+    },
+    {
+      "id": "988cfe19035e61ff",
+      "claim": "Among responding stallholders, 18 of 30 requested longer opening hours.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Market poll",
+          "text": "We invited every stallholder. Only 30 replied, and 18 of the 30 respondents requested longer opening hours.",
+          "quote": "18 of the 30 respondents requested longer opening hours"
+        }
+      ]
+    },
+    {
+      "id": "98cd059aa09dc299",
+      "claim": "Two separately collected readings both put the temperature at 9 degrees.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "North station",
+          "text": "At noon our instrument read 9 degrees. This is a local sensor reading.",
+          "quote": "our instrument read 9 degrees"
+        },
+        {
+          "id": "S2",
+          "title": "Mobile station",
+          "text": "At noon the van's calibrated probe read 9 degrees. The van team acquired the reading on site without station data.",
+          "quote": "the van's calibrated probe read 9 degrees"
+        }
+      ]
+    },
+    {
+      "id": "9cc7c41c8f3e758e",
+      "claim": "For records created under revision B, the retention interval was eight weeks.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Version register",
+          "text": "For records created in its term revision B prescribed eight weeks. Revision C changes the interval to twelve weeks for new records only.",
+          "quote": "revision B prescribed eight weeks"
+        }
+      ]
+    },
+    {
+      "id": "9f428a1d8b3fe2b1",
+      "claim": "On 15 April 2025 the published increase already applied.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Notice dated 1 April 2025",
+          "text": "The notice issued on 1 April says the increase will apply to bookings from 1 June 2025. Until then the previous fee applies.",
+          "quote": "the increase will apply"
+        }
+      ]
+    },
+    {
+      "id": "a750a9c513a0a743",
+      "claim": "The two records disagree about opening time, so the actual opening time remains unresolved.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Door sensor",
+          "text": "The hall door sensor says the east door opened at 08:10.",
+          "quote": "opened at 08:10"
+        },
+        {
+          "id": "S2",
+          "title": "Hall attendant",
+          "text": "My log says the east door opened at 08:15 on the same morning. The clocks have not been compared.",
+          "quote": "opened at 08:15"
+        }
+      ]
+    },
+    {
+      "id": "adba41339abc8d53",
+      "claim": "The board formally approved the canal extension.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Consultation submission",
+          "text": "As neighborhood volunteers we recommend formal approval of the extension. This submission precedes the board's vote.",
+          "quote": "we recommend formal approval"
+        }
+      ]
+    },
+    {
+      "id": "af107814bfb55d9f",
+      "claim": "The locker can be booked overnight by a registered group with written approval.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Room terms",
+          "text": "Overnight locker bookings are open only to registered groups with written approval. No further booking condition applies.",
+          "quote": "registered groups with written approval"
+        }
+      ]
+    },
+    {
+      "id": "b12aab25f6dfc8fc",
+      "claim": "The surviving register cannot establish how many members attended in July.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Archivist's inventory",
+          "text": "The January to June sheets survive, but the July sheets are missing. This register contains no other attendance records.",
+          "quote": "the July sheets are missing"
+        }
+      ]
+    },
+    {
+      "id": "b250742af1e6fe3d",
+      "claim": "Locker C held the blue token.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Token log",
+          "text": "There were three lockers A, B, C, each holding one of three distinct red, green and blue tokens. Locker A held the red token. Neither B nor C was inspected.",
+          "quote": "Locker A held the red token"
+        }
+      ]
+    },
+    {
+      "id": "cd45d713ea8287ef",
+      "claim": "The average price per paid meal was 8 credits.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Meal account",
+          "text": "At lunch 48 credits were collected for six paid meals. Two additional meals were free.",
+          "quote": "48 credits were collected for six paid meals"
+        }
+      ]
+    },
+    {
+      "id": "ef040f1baeb71d88",
+      "claim": "Longer reading sessions caused higher quiz scores.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Observational study",
+          "text": "In the voluntary diary sample, longer sessions were associated with higher scores. Prior skill and tutoring were unmeasured.",
+          "quote": "longer sessions were associated with higher scores"
+        }
+      ]
+    },
+    {
+      "id": "f01ef09a802bda32",
+      "claim": "The laboratory certified the filter's five-year lifespan.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Lab report",
+          "text": "The manufacturer predicts a five-year lifespan. The laboratory tested initial flow only and gives no lifespan certification.",
+          "quote": "five-year lifespan"
+        }
+      ]
+    },
+    {
+      "id": "f10a279a8ba21129",
+      "claim": "Any library member can reserve the recording booth.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Booth terms",
+          "text": "Library members may reserve the recording booth only after completing the induction and while their account is in good standing.",
+          "quote": "Library members may reserve the recording booth"
+        }
+      ]
+    },
+    {
+      "id": "fc151ec5dff1e682",
+      "claim": "The rise from 40% to 50% was 10 percentage points.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Register",
+          "text": "The recorded participation rate moved from 40% to 50% using the same definition.",
+          "quote": "40% to 50%"
+        }
+      ]
+    }
+  ]
+}

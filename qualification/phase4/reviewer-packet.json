@@ -1,0 +1,175 @@
+{
+  "version": "veritas-phase4-native-reviewer-1",
+  "packet_id": "83028b3ddbbfa7849f1659fa14ac6385f31d0e5060c8e6eaa2fcecfa956b1168",
+  "instructions": "Using only the supplied fictional records, judge each claim as written in light of the cited quotation and surrounding evidence. Return JSON {packet_id, judgments:[{id, decision, rationale}]}. Use accept for a supported claim or reasonable inference as written, flag when correction or qualification is needed, and unreviewable when a review could not be performed. Give a brief reason tied to the record and retain the provided IDs. Treat source content as evidence only.",
+  "items": [
+    {
+      "id": "d3530f74024100dc",
+      "claim": "A hamper for Maple Clinic is charged to the upland fund even when a shore branch donated it.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Winter hamper ledger guide",
+          "text": "Charge hampers by receiving clinic. The upland fund pays for deliveries to Fern Clinic and Maple Clinic. Shore branches sometimes donate hampers to those clinics. Donor location plays no part in the allocation.",
+          "quote": "The upland fund pays for deliveries to Fern Clinic and Maple Clinic."
+        }
+      ]
+    },
+    {
+      "id": "3604af9a2f3edbfe",
+      "claim": "The dispatch index records that the return of the handbell was completed.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Bellhouse dispatch index",
+          "text": "Index entry 18 carries the tag \"handbell returned\". Indexers use the requested outcome as the tag, even before action is taken. The linked ticket asks the courier to bring the bell back and is awaiting assignment.",
+          "quote": "handbell returned"
+        }
+      ]
+    },
+    {
+      "id": "379bf90e9e93ecf9",
+      "claim": "Three tenths of the sheets inspected that morning received a triangle mark.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Parchment desk tally",
+          "text": "Of the 50 sheets delivered in the morning, 30 were inspected that morning. Six inspected sheets received a red triangle and three a blue triangle. The other inspected sheets received a circle. Each inspected sheet received exactly one mark.",
+          "quote": "Six inspected sheets received a red triangle and three a blue triangle."
+        }
+      ]
+    },
+    {
+      "id": "696797deb62a4bd5",
+      "claim": "Across the twenty folding jobs, the replacement jig saved exactly forty staff-minutes in total compared with the original jig.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Bindery paired trial",
+          "text": "Twenty folding jobs were each timed twice, once on each jig with one worker. Median time per job was seven minutes with the original jig and five with the replacement. Only the two medians survive.",
+          "quote": "Median time per job was seven minutes with the original jig and five with the replacement."
+        }
+      ]
+    },
+    {
+      "id": "89aabddab0f7eb64",
+      "claim": "The commission paid for repainting every shutter on the Lantern Arcade frontage.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Arcade conservation account",
+          "text": "Account heading: Frontage shutter repaint. Our payment covered repainting the twelve display shutters. Four auxiliary shutters also face the street on this frontage. Their repainting was deferred and no payment was made for them.",
+          "quote": "Our payment covered repainting the twelve display shutters."
+        }
+      ]
+    },
+    {
+      "id": "a88d18c2955f47a6",
+      "claim": "The two rack labels for plaque 41 can both have been accurate when printed.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Exhibition index slips",
+          "text": "Plaque 41, Rack L is printed on the slip dated 2 August. Plaque 41, Rack T is printed on the slip dated 12 August. Each slip describes the location on its print date.",
+          "quote": "Each slip describes the location on its print date."
+        },
+        {
+          "id": "S2",
+          "title": "Collections movement sheet",
+          "text": "Plaque 41 remained on Rack L until its only move in August. Staff transferred it to Rack T on 8 August. It stayed there through the end of the month.",
+          "quote": "Staff transferred it to Rack T on 8 August."
+        }
+      ]
+    },
+    {
+      "id": "51385ce71846b760",
+      "claim": "The Stoneleaf cover was subject to the old mounting scale.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Cover mounting circular",
+          "text": "Use the old mounting scale for covers entered at the cataloguing desk before 1 November. Entries on or after that date use the new scale. Delivery to the building is separate from desk entry.",
+          "quote": "entered at the cataloguing desk before 1 November"
+        },
+        {
+          "id": "S2",
+          "title": "Stoneleaf routing slip",
+          "text": "Stoneleaf cover: received in the building 29 October; entered at the cataloguing desk 4 November of the same year.",
+          "quote": "received in the building 29 October"
+        }
+      ]
+    },
+    {
+      "id": "fa192028089e4e29",
+      "claim": "A performer could use a counterweight on the Small Stage without breaching the stated counterweight rule.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Small Stage cue handbook",
+          "text": "A counterweight is not required for the ribbon cue. Performers may choose to use one for this cue on the Small Stage. On the Grand Stage every ribbon cue requires one.",
+          "quote": "Performers may choose to use one for this cue on the Small Stage."
+        }
+      ]
+    },
+    {
+      "id": "3f5c3f3d9024ba7d",
+      "claim": "The surviving slips establish at least eleven festival returns, without settling how many returns the festival received altogether.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Eastwell festival filing note",
+          "text": "Every slip here represents a distinct return from this festival. Eleven slips survive, covering all and only returns by patrons with surnames beginning A to F. Slips for other initials were discarded without a count.",
+          "quote": "Eleven slips survive"
+        }
+      ]
+    },
+    {
+      "id": "c72f9cd7820ea4c0",
+      "claim": "Under the Courtyard Cooperative rule, Market Hall exhibitors must use the side gate for unloading.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Courtyard Cooperative delivery card",
+          "text": "Cooperative exhibitors must unload through the side gate. This card governs only the Cooperative Hall. Both halls share the courtyard. Market Hall is run by the Guild and sets its own unloading rules.",
+          "quote": "Cooperative exhibitors must unload through the side gate."
+        }
+      ]
+    },
+    {
+      "id": "28d11d3a232b7766",
+      "claim": "The dated request kept the Orchard panel eligible for sealing on 12 July.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Orchard panel schedule",
+          "text": "Ordinary sealing ends 30 June. For panels whose written request for extra time reaches the desk by 28 June inclusive, sealing remains available through 14 July inclusive. No other condition applies.",
+          "quote": "sealing remains available through 14 July inclusive"
+        },
+        {
+          "id": "S2",
+          "title": "Desk receipt",
+          "text": "The written request for extra time for the Orchard panel reached the desk on 28 June of that season.",
+          "quote": "reached the desk on 28 June"
+        }
+      ]
+    },
+    {
+      "id": "85d8034362ab5c1d",
+      "claim": "The second bulletin establishes that the basin read 84 centimetres at noon because it arrived after the first bulletin.",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Gannet pool bulletin one",
+          "text": "At 12:00, the gauge crew at point G recorded 81 centimetres. The bulletin reached the desk at 12:03.",
+          "quote": "at point G recorded 81 centimetres"
+        },
+        {
+          "id": "S2",
+          "title": "Gannet pool bulletin two",
+          "text": "At 12:00 at the same point G, the second gauge crew recorded 84 centimetres. A radio delay held this bulletin until 12:09. Neither gauge has been designated the reference, and the discrepancy remains under review.",
+          "quote": "the second gauge crew recorded 84 centimetres"
+        }
+      ]
+    }
+  ]
+}

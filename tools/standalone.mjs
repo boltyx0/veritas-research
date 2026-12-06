@@ -4,10 +4,17 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {randomUUID} from "node:crypto";
 const src=fileURLToPath(new URL("../plugins/veritas-research/skills/research/",import.meta.url));
+const {name:distribution,version}=JSON.parse(fs.readFileSync(new URL("../plugins/veritas-research/.claude-plugin/plugin.json",import.meta.url)));
 const [action,dir,...rest]=process.argv.slice(2);
 if(!["install","update","remove"].includes(action) || !dir || rest.length)throw Error("Use install|update|remove SKILLS_DIRECTORY");
 const parent=path.resolve(dir),dst=path.join(parent,"research");
-if(dst===path.resolve(src))throw Error("Distribution cannot be its own installation");
+function insideSkill(candidate){
+  const rel=path.relative(fs.realpathSync(src),candidate);
+  return rel==="" || (rel!==".." && !rel.startsWith(".."+path.sep) && !path.isAbsolute(rel));
+}
+let existing=parent;
+while(!fs.existsSync(existing))existing=path.dirname(existing);
+if(insideSkill(path.resolve(fs.realpathSync(existing),path.relative(existing,dst))))throw Error("Choose a directory outside the distribution skill");
 fs.mkdirSync(parent,{recursive:true});
 const resolvedTarget=path.join(fs.realpathSync(parent),"research");
 if(resolvedTarget===path.resolve(src) || resolvedTarget.startsWith(path.resolve(src)+path.sep))
@@ -25,13 +32,25 @@ try{
     // Staging outside skills prevents Claude from discovering a second research/SKILL.md during an update.
     stage=fs.mkdtempSync(path.join(path.dirname(parent),".veritas-stage-"));
     fs.cpSync(src,stage,{recursive:true});
-    fs.writeFileSync(path.join(stage,".veritas-install.json"),JSON.stringify({distribution:"veritas-research",version:"0.1.0"})+"\n",{flag:"wx"});
+    fs.writeFileSync(path.join(stage,".veritas-install.json"),JSON.stringify({distribution,version})+"\n",{flag:"wx"});
   }
   if(exists){
     backup=path.join(path.dirname(parent),"research-backup-"+randomUUID());
     fs.renameSync(dst,backup);
   }
-  if(stage){fs.renameSync(stage,dst);stage=null;}
+  if(stage){
+    // Windows can briefly deny the directory rename after copying its files.
+    // Retry only publication, under the existing install lock, while the target is absent.
+    for(let attempt=0;;attempt++){
+      try{fs.renameSync(stage,dst);break;}
+      catch(error){
+        if(process.platform!=="win32" || error.code!=="EPERM" || attempt>=3 ||
+          fs.lstatSync(dst,{throwIfNoEntry:false}))throw error;
+        await new Promise(resolve=>setTimeout(resolve,10*(attempt+1)));
+      }
+    }
+    stage=null;
+  }
   console.log(JSON.stringify({action,directory:dst,previous:backup}));
 }catch(e){
   if(backup && !fs.existsSync(dst))fs.renameSync(backup,dst);

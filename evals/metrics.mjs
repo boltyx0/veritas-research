@@ -14,18 +14,21 @@ export function grade(row,c,gold,documents) {
   const observed=new Set(cited.map(e=>e.source));
   const quoteMatches=cited.filter(e=>c.sources.includes(e.source) && documents[e.source].text.includes(e.quote)).length;
   const calls=row.calls;
+  const charges=calls.map(v=>v.usd).filter(v=>Number.isFinite(v) && v>=0);
+  const measuredUsd=charges.reduce((s,v)=>s+v,0);
   return {id:c.id,group:c.group,arm:row.arm,rep:row.rep,track:row.track,success,answered,abstained,answerable:!gold.abstain,
     correct:+correct,quoteMatches,citationCount:cited.length,requiredSources:gold.evidence.length,
     foundSources:gold.evidence.filter(e=>observed.has(e)).length,numeric:c.tags.some(t=>["calculation","numerical","percentage-points","date-arithmetic"].includes(t)),
     expectedActivation:gold.activate,activated:calls[0]?.activated??null,latency:row.latency_ms,
-    usd:calls.length && calls.every(v=>Number.isFinite(v.usd))?calls.reduce((s,v)=>s+v.usd,0):null,
+    measuredUsd,measuredCalls:charges.length,unknownCalls:calls.length-charges.length,
+    usd:calls.length && charges.length===calls.length?measuredUsd:null,
     inputTokens:sumObserved(calls,x=>x.usage?.input_tokens),outputTokens:sumObserved(calls,x=>x.usage?.output_tokens),
     cacheRead:sumObserved(calls,x=>x.usage?.cache_read_input_tokens),cacheWrite:sumObserved(calls,x=>x.usage?.cache_creation_input_tokens),
     toolCalls:sumObserved(calls,x=>x.tool_calls)};
 }
 function sumObserved(values,fn){
   const a=values.map(fn);
-  return a.length && a.every(Number.isFinite)?a.reduce((x,y)=>x+y,0):null;
+  return a.length && a.every(v=>Number.isSafeInteger(v) && v>=0)?a.reduce((x,y)=>x+y,0):null;
 }
 export function aggregate(rows){
   const t=rows.filter(r=>r.track==="trigger" && r.activated!==null);
@@ -35,7 +38,9 @@ export function aggregate(rows){
   const yes=p.filter(r=>r.answerable),no=p.filter(r=>!r.answerable);
   const nums=yes.filter(r=>r.numeric);
   const repeats=Map.groupBy(p,r=>r.id);
+  const measured=sum(rows,"measuredCalls"),unknown=sum(rows,"unknownCalls"),reported=sum(rows,"measuredUsd");
   return {trials:rows.length,quality_trials:p.length,failed_quality_trials:count(p,r=>!r.success),
+    billing:{reported_usd:measured?reported:null,measured_calls:measured,unknown_calls:unknown,total_usd:measured && !unknown?reported:null},
     short_answer_or_abstention:rate(sum(p,"correct"),p.length),answer_coverage:rate(count(p,r=>r.answered),p.length),
     accuracy_when_answered:rate(count(p,r=>r.answered && r.correct),count(p,r=>r.answered)),
     correct_abstention:rate(count(no,r=>r.abstained),no.length),incorrect_abstention:rate(count(yes,r=>r.abstained),yes.length),
