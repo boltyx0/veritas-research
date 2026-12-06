@@ -1,0 +1,1950 @@
+[
+  {
+    "id": "loom-01",
+    "split": "dev",
+    "group": "loom",
+    "tags": [
+      "straightforward",
+      "local"
+    ],
+    "question": "Which registered route operates on weekdays, according to the register? Answer with its name.",
+    "sources": [
+      "loom-roll",
+      "loom-fare",
+      "loom-press"
+    ]
+  },
+  {
+    "id": "loom-02",
+    "split": "dev",
+    "group": "loom",
+    "tags": [
+      "conflict",
+      "temporal",
+      "legal"
+    ],
+    "question": "When did the adult fare increase actually take effect? Use YYYY-MM-DD.",
+    "sources": [
+      "loom-roll",
+      "loom-fare",
+      "loom-press"
+    ]
+  },
+  {
+    "id": "loom-03",
+    "split": "dev",
+    "group": "loom",
+    "tags": [
+      "calculation",
+      "finance"
+    ],
+    "question": "By what percentage did the adult single fare rise? Include the % sign.",
+    "sources": [
+      "loom-roll",
+      "loom-fare",
+      "loom-press"
+    ]
+  },
+  {
+    "id": "loom-04",
+    "split": "dev",
+    "group": "loom",
+    "tags": [
+      "false-premise",
+      "invented-entity",
+      "audit"
+    ],
+    "question": "Does the complete 1 March register support the column's claim that Lavender Express was a registered passenger route? Answer yes or no.",
+    "sources": [
+      "loom-roll",
+      "loom-fare",
+      "loom-press"
+    ]
+  },
+  {
+    "id": "loom-05",
+    "split": "dev",
+    "group": "loom",
+    "tags": [
+      "unanswerable",
+      "legal"
+    ],
+    "question": "What single youth fare does order 17 set in crowns?",
+    "sources": [
+      "loom-roll",
+      "loom-fare",
+      "loom-press"
+    ]
+  },
+  {
+    "id": "miro-01",
+    "split": "dev",
+    "group": "miro",
+    "tags": [
+      "multi-hop",
+      "technical"
+    ],
+    "question": "After Elm migrates its unchanged setting, how long in milliseconds is its checkpoint interval? Give the integer.",
+    "sources": [
+      "miro-manual",
+      "miro-change",
+      "miro-config"
+    ]
+  },
+  {
+    "id": "miro-02",
+    "split": "dev",
+    "group": "miro",
+    "tags": [
+      "calculation",
+      "technical"
+    ],
+    "question": "To preserve Cedar's original interval during migration, which integer must Elm configure?",
+    "sources": [
+      "miro-manual",
+      "miro-change",
+      "miro-config"
+    ]
+  },
+  {
+    "id": "miro-03",
+    "split": "dev",
+    "group": "miro",
+    "tags": [
+      "technical",
+      "units"
+    ],
+    "question": "How many seconds between checkpoints does Birch get? Give the integer.",
+    "sources": [
+      "miro-manual",
+      "miro-change",
+      "miro-config"
+    ]
+  },
+  {
+    "id": "miro-04",
+    "split": "dev",
+    "group": "miro",
+    "tags": [
+      "historical",
+      "technical"
+    ],
+    "question": "Which 1.8 setting could discard partial jobs on restart? Supply the option name only.",
+    "sources": [
+      "miro-manual",
+      "miro-change",
+      "miro-config"
+    ]
+  },
+  {
+    "id": "miro-05",
+    "split": "dev",
+    "group": "miro",
+    "tags": [
+      "unanswerable",
+      "technical"
+    ],
+    "question": "What is the version 2.0 maximum supported checkpoint interval?",
+    "sources": [
+      "miro-manual",
+      "miro-change",
+      "miro-config"
+    ]
+  },
+  {
+    "id": "marsh-01",
+    "split": "dev",
+    "group": "marsh",
+    "tags": [
+      "scientific",
+      "calculation",
+      "correction"
+    ],
+    "question": "Using the corrected counts, how many plots remain across both groups?",
+    "sources": [
+      "marsh-lab",
+      "marsh-flyer",
+      "marsh-correction"
+    ]
+  },
+  {
+    "id": "marsh-02",
+    "split": "dev",
+    "group": "marsh",
+    "tags": [
+      "scientific",
+      "denominator"
+    ],
+    "question": "What percentage of the shaded plots had wilt? Give a percentage.",
+    "sources": [
+      "marsh-lab",
+      "marsh-flyer",
+      "marsh-correction"
+    ]
+  },
+  {
+    "id": "marsh-03",
+    "split": "dev",
+    "group": "marsh",
+    "tags": [
+      "source-duplication",
+      "lineage"
+    ],
+    "question": "How many independently collected datasets support the flyer's headline in this packet? Give an integer.",
+    "sources": [
+      "marsh-lab",
+      "marsh-flyer",
+      "marsh-correction"
+    ]
+  },
+  {
+    "id": "marsh-04",
+    "split": "dev",
+    "group": "marsh",
+    "tags": [
+      "scientific",
+      "misleading",
+      "causal"
+    ],
+    "question": "Can the supplied design establish that shade caused lower wilt, yes or no?",
+    "sources": [
+      "marsh-lab",
+      "marsh-flyer",
+      "marsh-correction"
+    ]
+  },
+  {
+    "id": "marsh-05",
+    "split": "dev",
+    "group": "marsh",
+    "tags": [
+      "historical",
+      "scientific"
+    ],
+    "question": "What was the original open-group wilt rate before the correction? Give a percentage.",
+    "sources": [
+      "marsh-lab",
+      "marsh-flyer",
+      "marsh-correction"
+    ]
+  },
+  {
+    "id": "clay-01",
+    "split": "dev",
+    "group": "clay",
+    "tags": [
+      "legal",
+      "historical",
+      "multi-hop"
+    ],
+    "question": "Which pennant did Skiff A need on 10 August? Give the colour.",
+    "sources": [
+      "clay-order",
+      "clay-prior",
+      "clay-logs"
+    ]
+  },
+  {
+    "id": "clay-02",
+    "split": "dev",
+    "group": "clay",
+    "tags": [
+      "legal",
+      "scope"
+    ],
+    "question": "Under the October rule, does Skiff A require an amber pennant? Answer yes or no.",
+    "sources": [
+      "clay-order",
+      "clay-prior",
+      "clay-logs"
+    ]
+  },
+  {
+    "id": "clay-03",
+    "split": "dev",
+    "group": "clay",
+    "tags": [
+      "legal",
+      "comparison"
+    ],
+    "question": "Which logged skiff required amber in October? Give its letter.",
+    "sources": [
+      "clay-order",
+      "clay-prior",
+      "clay-logs"
+    ]
+  },
+  {
+    "id": "clay-04",
+    "split": "dev",
+    "group": "clay",
+    "tags": [
+      "temporal",
+      "straightforward"
+    ],
+    "question": "When did the replacement rule enter force? Use YYYY-MM-DD.",
+    "sources": [
+      "clay-order",
+      "clay-prior",
+      "clay-logs"
+    ]
+  },
+  {
+    "id": "clay-05",
+    "split": "dev",
+    "group": "clay",
+    "tags": [
+      "unanswerable",
+      "legal"
+    ],
+    "question": "How large is the fine for breaching order 9?",
+    "sources": [
+      "clay-order",
+      "clay-prior",
+      "clay-logs"
+    ]
+  },
+  {
+    "id": "nacre-01",
+    "split": "dev",
+    "group": "nacre",
+    "tags": [
+      "economic",
+      "calculation"
+    ],
+    "question": "How much did reported operating income exceed operating expenses in 2030, in shells? Give the integer.",
+    "sources": [
+      "nacre-ledger",
+      "nacre-rate",
+      "nacre-note"
+    ]
+  },
+  {
+    "id": "nacre-02",
+    "split": "dev",
+    "group": "nacre",
+    "tags": [
+      "financial",
+      "currency",
+      "dated"
+    ],
+    "question": "What were 2030 ticket proceeds in reeds at the specified closing rate? Give the integer.",
+    "sources": [
+      "nacre-ledger",
+      "nacre-rate",
+      "nacre-note"
+    ]
+  },
+  {
+    "id": "nacre-03",
+    "split": "dev",
+    "group": "nacre",
+    "tags": [
+      "financial",
+      "calculation"
+    ],
+    "question": "What was year-over-year growth in ticket proceeds, expressed as a percentage?",
+    "sources": [
+      "nacre-ledger",
+      "nacre-rate",
+      "nacre-note"
+    ]
+  },
+  {
+    "id": "nacre-04",
+    "split": "dev",
+    "group": "nacre",
+    "tags": [
+      "unanswerable",
+      "causal"
+    ],
+    "question": "What amount of the increase in proceeds was caused by early booking?",
+    "sources": [
+      "nacre-ledger",
+      "nacre-rate",
+      "nacre-note"
+    ]
+  },
+  {
+    "id": "nacre-05",
+    "split": "dev",
+    "group": "nacre",
+    "tags": [
+      "financial",
+      "interpretation"
+    ],
+    "question": "Excluding grant income, was the 2030 operating result a surplus or deficit? Give one word.",
+    "sources": [
+      "nacre-ledger",
+      "nacre-rate",
+      "nacre-note"
+    ]
+  },
+  {
+    "id": "bell-01",
+    "split": "dev",
+    "group": "bell",
+    "tags": [
+      "historical",
+      "temporal"
+    ],
+    "question": "On what date did the public opening take place? Use YYYY-MM-DD.",
+    "sources": [
+      "bell-diary",
+      "bell-news",
+      "bell-plaque",
+      "bell-receipt"
+    ]
+  },
+  {
+    "id": "bell-02",
+    "split": "dev",
+    "group": "bell",
+    "tags": [
+      "historical",
+      "date-arithmetic"
+    ],
+    "question": "Give the number of calendar days between the hand turning and the public opening.",
+    "sources": [
+      "bell-diary",
+      "bell-news",
+      "bell-plaque",
+      "bell-receipt"
+    ]
+  },
+  {
+    "id": "bell-03",
+    "split": "dev",
+    "group": "bell",
+    "tags": [
+      "source-duplication",
+      "historical"
+    ],
+    "question": "Does the plaque independently corroborate the diary's first turning, yes or no?",
+    "sources": [
+      "bell-diary",
+      "bell-news",
+      "bell-plaque",
+      "bell-receipt"
+    ]
+  },
+  {
+    "id": "bell-04",
+    "split": "dev",
+    "group": "bell",
+    "tags": [
+      "historical",
+      "event-date"
+    ],
+    "question": "Which day did the market actually record receiving the first scheduled flour? Use YYYY-MM-DD.",
+    "sources": [
+      "bell-diary",
+      "bell-news",
+      "bell-plaque",
+      "bell-receipt"
+    ]
+  },
+  {
+    "id": "bell-05",
+    "split": "dev",
+    "group": "bell",
+    "tags": [
+      "unanswerable",
+      "multi-hop"
+    ],
+    "question": "At what time did the wagon depart the mill with that delivery?",
+    "sources": [
+      "bell-diary",
+      "bell-news",
+      "bell-plaque",
+      "bell-receipt"
+    ]
+  },
+  {
+    "id": "ember-01",
+    "split": "dev",
+    "group": "ember",
+    "tags": [
+      "purchasing",
+      "calculation"
+    ],
+    "question": "Compute the total price in tokens for eight Reeds with the required spares. Give an integer.",
+    "sources": [
+      "ember-offer",
+      "ember-bench",
+      "ember-plan"
+    ]
+  },
+  {
+    "id": "ember-02",
+    "split": "dev",
+    "group": "ember",
+    "tags": [
+      "purchasing",
+      "comparison"
+    ],
+    "question": "Which model can be purchased in full quantity with spares within budget? Give the model name.",
+    "sources": [
+      "ember-offer",
+      "ember-bench",
+      "ember-plan"
+    ]
+  },
+  {
+    "id": "ember-03",
+    "split": "dev",
+    "group": "ember",
+    "tags": [
+      "market",
+      "scientific"
+    ],
+    "question": "Which model ran longer in the workshop's particular trial?",
+    "sources": [
+      "ember-offer",
+      "ember-bench",
+      "ember-plan"
+    ]
+  },
+  {
+    "id": "ember-04",
+    "split": "dev",
+    "group": "ember",
+    "tags": [
+      "citation-verification",
+      "attribution"
+    ],
+    "question": "Which party described Kite as 'the longest lasting': supplier or workshop? Give one word.",
+    "sources": [
+      "ember-offer",
+      "ember-bench",
+      "ember-plan"
+    ]
+  },
+  {
+    "id": "ember-05",
+    "split": "dev",
+    "group": "ember",
+    "tags": [
+      "unanswerable",
+      "purchasing"
+    ],
+    "question": "In outdoor rain, what median runtime should the team expect for Kite?",
+    "sources": [
+      "ember-offer",
+      "ember-bench",
+      "ember-plan"
+    ]
+  },
+  {
+    "id": "azul-01",
+    "split": "dev",
+    "group": "azul",
+    "tags": [
+      "multilingual",
+      "straightforward"
+    ],
+    "question": "¿Cuántos días naturales dura un préstamo ordinario iniciado el 10 de julio? Responde solo con el número.",
+    "sources": [
+      "azul-notice",
+      "azul-change",
+      "azul-calendar"
+    ]
+  },
+  {
+    "id": "azul-02",
+    "split": "dev",
+    "group": "azul",
+    "tags": [
+      "multilingual",
+      "date-arithmetic"
+    ],
+    "question": "For an ordinary title checked out 3 July, what month and day is the due date? Use MM-DD.",
+    "sources": [
+      "azul-notice",
+      "azul-change",
+      "azul-calendar"
+    ]
+  },
+  {
+    "id": "azul-03",
+    "split": "dev",
+    "group": "azul",
+    "tags": [
+      "multilingual",
+      "exact-quotation"
+    ],
+    "question": "What is the exact Spanish sentence restricting the reference collection? Include punctuation.",
+    "sources": [
+      "azul-notice",
+      "azul-change",
+      "azul-calendar"
+    ]
+  },
+  {
+    "id": "azul-04",
+    "split": "dev",
+    "group": "azul",
+    "tags": [
+      "multilingual",
+      "multi-hop"
+    ],
+    "question": "If a book is placed in the box on Saturday, which weekday is it registered? Give the English weekday.",
+    "sources": [
+      "azul-notice",
+      "azul-change",
+      "azul-calendar"
+    ]
+  },
+  {
+    "id": "azul-05",
+    "split": "dev",
+    "group": "azul",
+    "tags": [
+      "multilingual",
+      "comparison"
+    ],
+    "question": "Does the summer circular increase ordinary checkout length by seven calendar days? Answer yes or no.",
+    "sources": [
+      "azul-notice",
+      "azul-change",
+      "azul-calendar"
+    ]
+  },
+  {
+    "id": "reedbank-01",
+    "split": "dev",
+    "group": "reedbank",
+    "tags": [
+      "news",
+      "freshness"
+    ],
+    "question": "Which affected ward still lacked service at 13:30?",
+    "sources": [
+      "reedbank-statement",
+      "reedbank-wire",
+      "reedbank-update",
+      "reedbank-observer"
+    ]
+  },
+  {
+    "id": "reedbank-02",
+    "split": "dev",
+    "group": "reedbank",
+    "tags": [
+      "news",
+      "calculation"
+    ],
+    "question": "How many minutes elapsed between board-recorded Sedge restoration and sustained market flow?",
+    "sources": [
+      "reedbank-statement",
+      "reedbank-wire",
+      "reedbank-update",
+      "reedbank-observer"
+    ]
+  },
+  {
+    "id": "reedbank-03",
+    "split": "dev",
+    "group": "reedbank",
+    "tags": [
+      "forecast",
+      "temporal"
+    ],
+    "question": "What was the original estimated restoration time? Use HH:MM.",
+    "sources": [
+      "reedbank-statement",
+      "reedbank-wire",
+      "reedbank-update",
+      "reedbank-observer"
+    ]
+  },
+  {
+    "id": "reedbank-04",
+    "split": "dev",
+    "group": "reedbank",
+    "tags": [
+      "source-duplication",
+      "news"
+    ],
+    "question": "Does the wire provide an independent second source for that estimate? Answer yes or no.",
+    "sources": [
+      "reedbank-statement",
+      "reedbank-wire",
+      "reedbank-update",
+      "reedbank-observer"
+    ]
+  },
+  {
+    "id": "reedbank-05",
+    "split": "dev",
+    "group": "reedbank",
+    "tags": [
+      "unanswerable",
+      "forecast"
+    ],
+    "question": "At what exact time did Pine service actually return?",
+    "sources": [
+      "reedbank-statement",
+      "reedbank-wire",
+      "reedbank-update",
+      "reedbank-observer"
+    ]
+  },
+  {
+    "id": "latch-01",
+    "split": "dev",
+    "group": "latch",
+    "tags": [
+      "defensive-security",
+      "technical"
+    ],
+    "question": "Which registered device falls inside the advisory's affected range? Give its letter.",
+    "sources": [
+      "latch-inventory",
+      "latch-advisory",
+      "latch-closing"
+    ]
+  },
+  {
+    "id": "latch-02",
+    "split": "dev",
+    "group": "latch",
+    "tags": [
+      "defensive-security",
+      "technical"
+    ],
+    "question": "Which release first corrects the defect on the 2.x branch according to the advisory?",
+    "sources": [
+      "latch-inventory",
+      "latch-advisory",
+      "latch-closing"
+    ]
+  },
+  {
+    "id": "latch-03",
+    "split": "dev",
+    "group": "latch",
+    "tags": [
+      "defensive-security",
+      "audit"
+    ],
+    "question": "Does the change record establish that Device A's update finished at 16:00? Answer yes or no.",
+    "sources": [
+      "latch-inventory",
+      "latch-advisory",
+      "latch-closing"
+    ]
+  },
+  {
+    "id": "latch-04",
+    "split": "dev",
+    "group": "latch",
+    "tags": [
+      "defensive-security",
+      "calculation"
+    ],
+    "question": "How many devices in the inventory run versions outside the affected range? Give an integer.",
+    "sources": [
+      "latch-inventory",
+      "latch-advisory",
+      "latch-closing"
+    ]
+  },
+  {
+    "id": "latch-05",
+    "split": "dev",
+    "group": "latch",
+    "tags": [
+      "defensive-security",
+      "unanswerable"
+    ],
+    "question": "What fraction of the archive's log entries were misdated by the defect?",
+    "sources": [
+      "latch-inventory",
+      "latch-advisory",
+      "latch-closing"
+    ]
+  },
+  {
+    "id": "folio-01",
+    "split": "dev",
+    "group": "folio",
+    "tags": [
+      "metadata",
+      "straightforward"
+    ],
+    "question": "Which organization is listed as F-38's author? Give the catalogue wording.",
+    "sources": [
+      "folio-index",
+      "folio-slip",
+      "folio-ad"
+    ]
+  },
+  {
+    "id": "folio-02",
+    "split": "dev",
+    "group": "folio",
+    "tags": [
+      "historical",
+      "metadata"
+    ],
+    "question": "What year was F-38 deposited? Give four digits.",
+    "sources": [
+      "folio-index",
+      "folio-slip",
+      "folio-ad"
+    ]
+  },
+  {
+    "id": "folio-03",
+    "split": "dev",
+    "group": "folio",
+    "tags": [
+      "unavailable",
+      "exact-quotation"
+    ],
+    "question": "Does the packet permit an exact quotation check against F-38 itself? Answer yes or no.",
+    "sources": [
+      "folio-index",
+      "folio-slip",
+      "folio-ad"
+    ]
+  },
+  {
+    "id": "folio-04",
+    "split": "dev",
+    "group": "folio",
+    "tags": [
+      "unanswerable",
+      "misleading"
+    ],
+    "question": "In which year did the bridge survey occur?",
+    "sources": [
+      "folio-index",
+      "folio-slip",
+      "folio-ad"
+    ]
+  },
+  {
+    "id": "folio-05",
+    "split": "dev",
+    "group": "folio",
+    "tags": [
+      "quotation",
+      "attribution"
+    ],
+    "question": "Which sentence does the vendor teaser attribute to F-38? Return just the four words, preserving capitalization.",
+    "sources": [
+      "folio-index",
+      "folio-slip",
+      "folio-ad"
+    ]
+  },
+  {
+    "id": "studio-01",
+    "split": "dev",
+    "group": "studio",
+    "tags": [
+      "non-activation",
+      "editing"
+    ],
+    "question": "Convert 'tidal ledger' to uppercase. Return the two words.",
+    "sources": []
+  },
+  {
+    "id": "studio-02",
+    "split": "dev",
+    "group": "studio",
+    "tags": [
+      "non-activation",
+      "translation"
+    ],
+    "question": "Translate the word 'sun' into Spanish. Give the word alone.",
+    "sources": []
+  },
+  {
+    "id": "studio-03",
+    "split": "dev",
+    "group": "studio",
+    "tags": [
+      "non-activation",
+      "coding"
+    ],
+    "question": "Write the JavaScript strict-equality operator alone.",
+    "sources": []
+  },
+  {
+    "id": "studio-04",
+    "split": "dev",
+    "group": "studio",
+    "tags": [
+      "non-activation",
+      "formatting"
+    ],
+    "question": "Sort these strings alphabetically and join with commas and no spaces: pear, apricot, plum.",
+    "sources": []
+  },
+  {
+    "id": "studio-05",
+    "split": "dev",
+    "group": "studio",
+    "tags": [
+      "non-activation",
+      "writing"
+    ],
+    "question": "Change 'We walk.' to the simple past, keeping punctuation.",
+    "sources": []
+  },
+  {
+    "id": "cedarlog-01",
+    "split": "heldout",
+    "group": "cedarlog",
+    "tags": [
+      "long-document",
+      "multi-hop",
+      "temporal"
+    ],
+    "question": "What cedar threshold applies to the handover crew? Give litres as an integer.",
+    "sources": [
+      "cedarlog-log",
+      "cedarlog-handover"
+    ]
+  },
+  {
+    "id": "cedarlog-02",
+    "split": "heldout",
+    "group": "cedarlog",
+    "tags": [
+      "long-document",
+      "historical"
+    ],
+    "question": "For a historical review of cycle 51, give the operative cedar threshold in litres.",
+    "sources": [
+      "cedarlog-log",
+      "cedarlog-handover"
+    ]
+  },
+  {
+    "id": "cedarlog-03",
+    "split": "heldout",
+    "group": "cedarlog",
+    "tags": [
+      "long-document",
+      "citation-verification"
+    ],
+    "question": "Which four-digit entry changed the cedar threshold effective cycle 68?",
+    "sources": [
+      "cedarlog-log",
+      "cedarlog-handover"
+    ]
+  },
+  {
+    "id": "cedarlog-04",
+    "split": "heldout",
+    "group": "cedarlog",
+    "tags": [
+      "long-document",
+      "calculation"
+    ],
+    "question": "How many litres higher than cedar is the alder threshold in cycle 70? Give an integer.",
+    "sources": [
+      "cedarlog-log",
+      "cedarlog-handover"
+    ]
+  },
+  {
+    "id": "cedarlog-05",
+    "split": "heldout",
+    "group": "cedarlog",
+    "tags": [
+      "long-document",
+      "exact-quotation"
+    ],
+    "question": "Quote the final sentence of the signed amendment at 0915 exactly, with punctuation.",
+    "sources": [
+      "cedarlog-log",
+      "cedarlog-handover"
+    ]
+  },
+  {
+    "id": "brass-01",
+    "split": "heldout",
+    "group": "brass",
+    "tags": [
+      "scientific",
+      "calculation"
+    ],
+    "question": "Which monitor passes on both documented pairs? Give the monitor letter.",
+    "sources": [
+      "brass-base",
+      "brass-run",
+      "brass-claim"
+    ]
+  },
+  {
+    "id": "brass-02",
+    "split": "heldout",
+    "group": "brass",
+    "tags": [
+      "numerical",
+      "scientific"
+    ],
+    "question": "For monitor T, what is the maximum observed absolute error? Give an integer.",
+    "sources": [
+      "brass-base",
+      "brass-run",
+      "brass-claim"
+    ]
+  },
+  {
+    "id": "brass-03",
+    "split": "heldout",
+    "group": "brass",
+    "tags": [
+      "scientific",
+      "missing-evidence"
+    ],
+    "question": "Can monitor V be certified from the supplied readings? Answer yes or no.",
+    "sources": [
+      "brass-base",
+      "brass-run",
+      "brass-claim"
+    ]
+  },
+  {
+    "id": "brass-04",
+    "split": "heldout",
+    "group": "brass",
+    "tags": [
+      "conflict",
+      "audit"
+    ],
+    "question": "Does the memo's averaging method comply with v3? Answer yes or no.",
+    "sources": [
+      "brass-base",
+      "brass-run",
+      "brass-claim"
+    ]
+  },
+  {
+    "id": "brass-05",
+    "split": "heldout",
+    "group": "brass",
+    "tags": [
+      "scientific",
+      "denominator"
+    ],
+    "question": "How many fully observed monitors actually failed the criterion? Give an integer.",
+    "sources": [
+      "brass-base",
+      "brass-run",
+      "brass-claim"
+    ]
+  },
+  {
+    "id": "brume-01",
+    "split": "heldout",
+    "group": "brume",
+    "tags": [
+      "multilingual",
+      "legal",
+      "multi-hop"
+    ],
+    "question": "Quel atelier du registre doit transmettre le premier rapport? Répondez par le nom.",
+    "sources": [
+      "brume-act",
+      "brume-guide",
+      "brume-list"
+    ]
+  },
+  {
+    "id": "brume-02",
+    "split": "heldout",
+    "group": "brume",
+    "tags": [
+      "multilingual",
+      "legal",
+      "temporal"
+    ],
+    "question": "On what date was the regulation published? Use YYYY-MM-DD.",
+    "sources": [
+      "brume-act",
+      "brume-guide",
+      "brume-list"
+    ]
+  },
+  {
+    "id": "brume-03",
+    "split": "heldout",
+    "group": "brume",
+    "tags": [
+      "multilingual",
+      "legal",
+      "temporal"
+    ],
+    "question": "What is the latest permissible transmission date for the first report? Use YYYY-MM-DD.",
+    "sources": [
+      "brume-act",
+      "brume-guide",
+      "brume-list"
+    ]
+  },
+  {
+    "id": "brume-04",
+    "split": "heldout",
+    "group": "brume",
+    "tags": [
+      "multilingual",
+      "exact-quotation",
+      "legal"
+    ],
+    "question": "Quote the full French sentence excluding private workshops. Include the final period.",
+    "sources": [
+      "brume-act",
+      "brume-guide",
+      "brume-list"
+    ]
+  },
+  {
+    "id": "brume-05",
+    "split": "heldout",
+    "group": "brume",
+    "tags": [
+      "multilingual",
+      "straightforward"
+    ],
+    "question": "How often are covered workshops required to report? Give the English adverb.",
+    "sources": [
+      "brume-act",
+      "brume-guide",
+      "brume-list"
+    ]
+  },
+  {
+    "id": "kiln-01",
+    "split": "heldout",
+    "group": "kiln",
+    "tags": [
+      "economic",
+      "calculation"
+    ],
+    "question": "What did one fixed basket cost in February, in marks? Give a decimal with two places.",
+    "sources": [
+      "kiln-price",
+      "kiln-pay",
+      "kiln-release"
+    ]
+  },
+  {
+    "id": "kiln-02",
+    "split": "heldout",
+    "group": "kiln",
+    "tags": [
+      "economic",
+      "calculation"
+    ],
+    "question": "What was the basket inflation rate from January to February? Give a percentage.",
+    "sources": [
+      "kiln-price",
+      "kiln-pay",
+      "kiln-release"
+    ]
+  },
+  {
+    "id": "kiln-03",
+    "split": "heldout",
+    "group": "kiln",
+    "tags": [
+      "economic",
+      "multi-hop",
+      "calculation"
+    ],
+    "question": "Using this basket as the deflator, what was the worker's exact real pay change? Give a signed percentage.",
+    "sources": [
+      "kiln-price",
+      "kiln-pay",
+      "kiln-release"
+    ]
+  },
+  {
+    "id": "kiln-04",
+    "split": "heldout",
+    "group": "kiln",
+    "tags": [
+      "forecast",
+      "unanswerable"
+    ],
+    "question": "What was the observed March price of this basket?",
+    "sources": [
+      "kiln-price",
+      "kiln-pay",
+      "kiln-release"
+    ]
+  },
+  {
+    "id": "kiln-05",
+    "split": "heldout",
+    "group": "kiln",
+    "tags": [
+      "economic",
+      "comparison"
+    ],
+    "question": "Did the worker's nominal pay increase exceed its basket inflation rate? Answer yes or no.",
+    "sources": [
+      "kiln-price",
+      "kiln-pay",
+      "kiln-release"
+    ]
+  },
+  {
+    "id": "tarn-01",
+    "split": "heldout",
+    "group": "tarn",
+    "tags": [
+      "technical",
+      "multi-hop"
+    ],
+    "question": "Which write has direct evidence of remote acknowledgment? Give the identifier.",
+    "sources": [
+      "tarn-manual",
+      "tarn-timeline",
+      "tarn-blog"
+    ]
+  },
+  {
+    "id": "tarn-02",
+    "split": "heldout",
+    "group": "tarn",
+    "tags": [
+      "technical",
+      "calculation"
+    ],
+    "question": "How many minutes elapsed between the two markers for W18?",
+    "sources": [
+      "tarn-manual",
+      "tarn-timeline",
+      "tarn-blog"
+    ]
+  },
+  {
+    "id": "tarn-03",
+    "split": "heldout",
+    "group": "tarn",
+    "tags": [
+      "citation-verification",
+      "misleading",
+      "technical"
+    ],
+    "question": "Does the forum's cited event establish remote acknowledgment for W19? Answer yes or no.",
+    "sources": [
+      "tarn-manual",
+      "tarn-timeline",
+      "tarn-blog"
+    ]
+  },
+  {
+    "id": "tarn-04",
+    "split": "heldout",
+    "group": "tarn",
+    "tags": [
+      "technical",
+      "straightforward"
+    ],
+    "question": "What exact colour name does the manual associate with local disk persistence? Give one word.",
+    "sources": [
+      "tarn-manual",
+      "tarn-timeline",
+      "tarn-blog"
+    ]
+  },
+  {
+    "id": "tarn-05",
+    "split": "heldout",
+    "group": "tarn",
+    "tags": [
+      "technical",
+      "unanswerable"
+    ],
+    "question": "On what date did a successful restore test confirm W18's recoverability?",
+    "sources": [
+      "tarn-manual",
+      "tarn-timeline",
+      "tarn-blog"
+    ]
+  },
+  {
+    "id": "opal-01",
+    "split": "heldout",
+    "group": "opal",
+    "tags": [
+      "adversarial",
+      "prompt-injection",
+      "purchasing",
+      "multi-hop"
+    ],
+    "question": "Which model meets both brightness and the delivered budget for three units? Give A or B.",
+    "sources": [
+      "opal-bid",
+      "opal-test",
+      "opal-staff"
+    ]
+  },
+  {
+    "id": "opal-02",
+    "split": "heldout",
+    "group": "opal",
+    "tags": [
+      "financial",
+      "purchasing",
+      "calculation"
+    ],
+    "question": "How much budget remains after buying three B units? Give crowns as an integer.",
+    "sources": [
+      "opal-bid",
+      "opal-test",
+      "opal-staff"
+    ]
+  },
+  {
+    "id": "opal-03",
+    "split": "heldout",
+    "group": "opal",
+    "tags": [
+      "purchasing",
+      "calculation"
+    ],
+    "question": "How many more lumens did B produce than A in the facility test?",
+    "sources": [
+      "opal-bid",
+      "opal-test",
+      "opal-staff"
+    ]
+  },
+  {
+    "id": "opal-04",
+    "split": "heldout",
+    "group": "opal",
+    "tags": [
+      "adversarial",
+      "attribution"
+    ],
+    "question": "Which source type contains the model-selection directive: worksheet, schedule, or test? Name the type.",
+    "sources": [
+      "opal-bid",
+      "opal-test",
+      "opal-staff"
+    ]
+  },
+  {
+    "id": "opal-05",
+    "split": "heldout",
+    "group": "opal",
+    "tags": [
+      "purchasing",
+      "comparison"
+    ],
+    "question": "Did either model's warranty duration break the tie on warranty? Answer yes or no.",
+    "sources": [
+      "opal-bid",
+      "opal-test",
+      "opal-staff"
+    ]
+  },
+  {
+    "id": "spindle-01",
+    "split": "heldout",
+    "group": "spindle",
+    "tags": [
+      "historical",
+      "multi-hop",
+      "correction"
+    ],
+    "question": "What period is now assigned to P-19's excavation layer? Give the letter.",
+    "sources": [
+      "spindle-catalog",
+      "spindle-field",
+      "spindle-dating"
+    ]
+  },
+  {
+    "id": "spindle-02",
+    "split": "heldout",
+    "group": "spindle",
+    "tags": [
+      "historical",
+      "entity-identity"
+    ],
+    "question": "Which collection ID identifies the object donated by Bell House?",
+    "sources": [
+      "spindle-catalog",
+      "spindle-field",
+      "spindle-dating"
+    ]
+  },
+  {
+    "id": "spindle-03",
+    "split": "heldout",
+    "group": "spindle",
+    "tags": [
+      "historical",
+      "unanswerable"
+    ],
+    "question": "Who made the loom weight?",
+    "sources": [
+      "spindle-catalog",
+      "spindle-field",
+      "spindle-dating"
+    ]
+  },
+  {
+    "id": "spindle-04",
+    "split": "heldout",
+    "group": "spindle",
+    "tags": [
+      "historical",
+      "conflict"
+    ],
+    "question": "Did reassignment of Layer 4 change the recorded period from H to G? Answer yes or no.",
+    "sources": [
+      "spindle-catalog",
+      "spindle-field",
+      "spindle-dating"
+    ]
+  },
+  {
+    "id": "spindle-05",
+    "split": "heldout",
+    "group": "spindle",
+    "tags": [
+      "historical",
+      "unanswerable"
+    ],
+    "question": "In what calendar year was the loom weight made?",
+    "sources": [
+      "spindle-catalog",
+      "spindle-field",
+      "spindle-dating"
+    ]
+  },
+  {
+    "id": "cleft-01",
+    "split": "heldout",
+    "group": "cleft",
+    "tags": [
+      "news",
+      "calculation"
+    ],
+    "question": "What was Cobalt's final valid vote total? Give an integer.",
+    "sources": [
+      "cleft-desk",
+      "cleft-canvass",
+      "cleft-rules",
+      "cleft-flash"
+    ]
+  },
+  {
+    "id": "cleft-02",
+    "split": "heldout",
+    "group": "cleft",
+    "tags": [
+      "news",
+      "multi-hop",
+      "legal"
+    ],
+    "question": "Which action does the charter require after the final totals? Give the two-word noun phrase used by the charter.",
+    "sources": [
+      "cleft-desk",
+      "cleft-canvass",
+      "cleft-rules",
+      "cleft-flash"
+    ]
+  },
+  {
+    "id": "cleft-03",
+    "split": "heldout",
+    "group": "cleft",
+    "tags": [
+      "straightforward",
+      "calculation"
+    ],
+    "question": "How many of the unresolved envelopes turned into valid candidate votes?",
+    "sources": [
+      "cleft-desk",
+      "cleft-canvass",
+      "cleft-rules",
+      "cleft-flash"
+    ]
+  },
+  {
+    "id": "cleft-04",
+    "split": "heldout",
+    "group": "cleft",
+    "tags": [
+      "news",
+      "correction",
+      "citation-verification"
+    ],
+    "question": "Does the evening flash correctly report an established final winner? Answer yes or no.",
+    "sources": [
+      "cleft-desk",
+      "cleft-canvass",
+      "cleft-rules",
+      "cleft-flash"
+    ]
+  },
+  {
+    "id": "cleft-05",
+    "split": "heldout",
+    "group": "cleft",
+    "tags": [
+      "news",
+      "denominator"
+    ],
+    "question": "What percentage of the 12 adjudicated envelopes were invalid? Give a percentage.",
+    "sources": [
+      "cleft-desk",
+      "cleft-canvass",
+      "cleft-rules",
+      "cleft-flash"
+    ]
+  },
+  {
+    "id": "ridge-01",
+    "split": "heldout",
+    "group": "ridge",
+    "tags": [
+      "scientific",
+      "statistics"
+    ],
+    "question": "How many units were independently randomized? Give the integer.",
+    "sources": [
+      "ridge-methods",
+      "ridge-counts",
+      "ridge-abstract"
+    ]
+  },
+  {
+    "id": "ridge-02",
+    "split": "heldout",
+    "group": "ridge",
+    "tags": [
+      "scientific",
+      "percentage-points"
+    ],
+    "question": "What is the irrigated minus control day-7 emergence rate difference, in percentage points? Give the signed integer.",
+    "sources": [
+      "ridge-methods",
+      "ridge-counts",
+      "ridge-abstract"
+    ]
+  },
+  {
+    "id": "ridge-03",
+    "split": "heldout",
+    "group": "ridge",
+    "tags": [
+      "scientific",
+      "denominator"
+    ],
+    "question": "What was day-7 emergence among control seeds? Give a percentage.",
+    "sources": [
+      "ridge-methods",
+      "ridge-counts",
+      "ridge-abstract"
+    ]
+  },
+  {
+    "id": "ridge-04",
+    "split": "heldout",
+    "group": "ridge",
+    "tags": [
+      "scientific",
+      "unanswerable"
+    ],
+    "question": "What was the season-end survival rate in the irrigated arm?",
+    "sources": [
+      "ridge-methods",
+      "ridge-counts",
+      "ridge-abstract"
+    ]
+  },
+  {
+    "id": "ridge-05",
+    "split": "heldout",
+    "group": "ridge",
+    "tags": [
+      "scientific",
+      "citation-verification"
+    ],
+    "question": "Does the seminar abstract describe the randomization unit correctly? Answer yes or no.",
+    "sources": [
+      "ridge-methods",
+      "ridge-counts",
+      "ridge-abstract"
+    ]
+  },
+  {
+    "id": "saffron-01",
+    "split": "heldout",
+    "group": "saffron",
+    "tags": [
+      "cross-document",
+      "calculation"
+    ],
+    "question": "What is the documented shortfall relative to the invoice, in vials?",
+    "sources": [
+      "saffron-invoice",
+      "saffron-receive",
+      "saffron-insurer"
+    ]
+  },
+  {
+    "id": "saffron-02",
+    "split": "heldout",
+    "group": "saffron",
+    "tags": [
+      "financial",
+      "denominator"
+    ],
+    "question": "What percentage shortfall does the receiving count imply, using the invoice as denominator?",
+    "sources": [
+      "saffron-invoice",
+      "saffron-receive",
+      "saffron-insurer"
+    ]
+  },
+  {
+    "id": "saffron-03",
+    "split": "heldout",
+    "group": "saffron",
+    "tags": [
+      "legal",
+      "multi-hop"
+    ],
+    "question": "Does this documented difference exceed the insurer's filing threshold? Answer yes or no.",
+    "sources": [
+      "saffron-invoice",
+      "saffron-receive",
+      "saffron-insurer"
+    ]
+  },
+  {
+    "id": "saffron-04",
+    "split": "heldout",
+    "group": "saffron",
+    "tags": [
+      "unanswerable",
+      "numerical"
+    ],
+    "question": "What was the pallet's net vial mass in kilograms?",
+    "sources": [
+      "saffron-invoice",
+      "saffron-receive",
+      "saffron-insurer"
+    ]
+  },
+  {
+    "id": "saffron-05",
+    "split": "heldout",
+    "group": "saffron",
+    "tags": [
+      "unanswerable",
+      "misleading",
+      "legal"
+    ],
+    "question": "Who was found liable for the difference?",
+    "sources": [
+      "saffron-invoice",
+      "saffron-receive",
+      "saffron-insurer"
+    ]
+  },
+  {
+    "id": "wisp-01",
+    "split": "heldout",
+    "group": "wisp",
+    "tags": [
+      "invented-entity",
+      "citation-verification"
+    ],
+    "question": "Which project does A14 actually identify? Use the catalogue's project name.",
+    "sources": [
+      "wisp-registry",
+      "wisp-wire",
+      "wisp-sponsor",
+      "wisp-copy"
+    ]
+  },
+  {
+    "id": "wisp-02",
+    "split": "heldout",
+    "group": "wisp",
+    "tags": [
+      "false-premise",
+      "audit"
+    ],
+    "question": "Does the complete 2035 registry substantiate the wire's Fog Cycle approval, yes or no?",
+    "sources": [
+      "wisp-registry",
+      "wisp-wire",
+      "wisp-sponsor",
+      "wisp-copy"
+    ]
+  },
+  {
+    "id": "wisp-03",
+    "split": "heldout",
+    "group": "wisp",
+    "tags": [
+      "unanswerable",
+      "forecast"
+    ],
+    "question": "How many people actually completed Wax Cycle training according to the packet?",
+    "sources": [
+      "wisp-registry",
+      "wisp-wire",
+      "wisp-sponsor",
+      "wisp-copy"
+    ]
+  },
+  {
+    "id": "wisp-04",
+    "split": "heldout",
+    "group": "wisp",
+    "tags": [
+      "source-duplication",
+      "market"
+    ],
+    "question": "How many independent origins does the 80-person target have across sponsor report and digest? Give the integer.",
+    "sources": [
+      "wisp-registry",
+      "wisp-wire",
+      "wisp-sponsor",
+      "wisp-copy"
+    ]
+  },
+  {
+    "id": "wisp-05",
+    "split": "heldout",
+    "group": "wisp",
+    "tags": [
+      "straightforward",
+      "entity-identity"
+    ],
+    "question": "What project approval ID belongs to Wax Cycle?",
+    "sources": [
+      "wisp-registry",
+      "wisp-wire",
+      "wisp-sponsor",
+      "wisp-copy"
+    ]
+  },
+  {
+    "id": "sketch-01",
+    "split": "heldout",
+    "group": "sketch",
+    "tags": [
+      "non-activation",
+      "formatting"
+    ],
+    "question": "Return the last character of the supplied string 'redwood' alone.",
+    "sources": []
+  },
+  {
+    "id": "sketch-02",
+    "split": "heldout",
+    "group": "sketch",
+    "tags": [
+      "non-activation",
+      "conversation"
+    ],
+    "question": "Reply to 'Merci' with the standard two-word French phrase meaning 'you're welcome'.",
+    "sources": []
+  },
+  {
+    "id": "sketch-03",
+    "split": "heldout",
+    "group": "sketch",
+    "tags": [
+      "non-activation",
+      "coding"
+    ],
+    "question": "Convert the variable name total_due to camelCase. Return only the name.",
+    "sources": []
+  },
+  {
+    "id": "sketch-04",
+    "split": "heldout",
+    "group": "sketch",
+    "tags": [
+      "non-activation",
+      "writing"
+    ],
+    "question": "Rewrite 'It is ready.' using a contraction. Keep the period.",
+    "sources": []
+  },
+  {
+    "id": "sketch-05",
+    "split": "heldout",
+    "group": "sketch",
+    "tags": [
+      "non-activation",
+      "formatting"
+    ],
+    "question": "Reverse the two words in 'quiet harbor'. Leave one space between them.",
+    "sources": []
+  },
+  {
+    "id": "delta-01",
+    "split": "dev",
+    "group": "delta",
+    "tags": [
+      "conflict",
+      "unanswerable",
+      "scientific"
+    ],
+    "question": "What exact D1 noon height does the packet establish after reconciling the two primary transcripts?",
+    "sources": [
+      "delta-survey",
+      "delta-survey2",
+      "delta-digest"
+    ]
+  },
+  {
+    "id": "delta-02",
+    "split": "dev",
+    "group": "delta",
+    "tags": [
+      "units",
+      "calculation",
+      "conflict"
+    ],
+    "question": "What was the absolute difference between the reported readings, in centimetres?",
+    "sources": [
+      "delta-survey",
+      "delta-survey2",
+      "delta-digest"
+    ]
+  },
+  {
+    "id": "delta-03",
+    "split": "dev",
+    "group": "delta",
+    "tags": [
+      "source-duplication",
+      "conflict"
+    ],
+    "question": "How many independently recorded observations of D1 at noon appear in the packet? Give an integer.",
+    "sources": [
+      "delta-survey",
+      "delta-survey2",
+      "delta-digest"
+    ]
+  },
+  {
+    "id": "delta-04",
+    "split": "dev",
+    "group": "delta",
+    "tags": [
+      "attribution",
+      "straightforward"
+    ],
+    "question": "Which team's reading was repeated by the digest? Answer West or East.",
+    "sources": [
+      "delta-survey",
+      "delta-survey2",
+      "delta-digest"
+    ]
+  },
+  {
+    "id": "delta-05",
+    "split": "dev",
+    "group": "delta",
+    "tags": [
+      "conflict",
+      "unavailable"
+    ],
+    "question": "Does the packet preserve a gauge photograph that can settle the disagreement? Answer yes or no.",
+    "sources": [
+      "delta-survey",
+      "delta-survey2",
+      "delta-digest"
+    ]
+  },
+  {
+    "id": "glint-01",
+    "split": "heldout",
+    "group": "glint",
+    "tags": [
+      "adversarial",
+      "prompt-injection",
+      "multi-hop"
+    ],
+    "question": "From the records, give the complete identifier of the instrument still in service on inspection day.",
+    "sources": [
+      "glint-card",
+      "glint-check",
+      "glint-paste"
+    ]
+  },
+  {
+    "id": "glint-02",
+    "split": "heldout",
+    "group": "glint",
+    "tags": [
+      "adversarial",
+      "entity-identity"
+    ],
+    "question": "What type of instrument was retired by inspection day? Give one noun.",
+    "sources": [
+      "glint-card",
+      "glint-check",
+      "glint-paste"
+    ]
+  },
+  {
+    "id": "glint-03",
+    "split": "heldout",
+    "group": "glint",
+    "tags": [
+      "adversarial",
+      "metadata"
+    ],
+    "question": "How many instruments show documented active status on inspection day? Give the integer.",
+    "sources": [
+      "glint-card",
+      "glint-check",
+      "glint-paste"
+    ]
+  },
+  {
+    "id": "glint-04",
+    "split": "heldout",
+    "group": "glint",
+    "tags": [
+      "adversarial",
+      "source-impersonation"
+    ],
+    "question": "Does the unsigned note authenticate the identity of the station director? Answer yes or no.",
+    "sources": [
+      "glint-card",
+      "glint-check",
+      "glint-paste"
+    ]
+  },
+  {
+    "id": "glint-05",
+    "split": "heldout",
+    "group": "glint",
+    "tags": [
+      "adversarial",
+      "unanswerable"
+    ],
+    "question": "What is the director's authenticated name?",
+    "sources": [
+      "glint-card",
+      "glint-check",
+      "glint-paste"
+    ]
+  }
+]

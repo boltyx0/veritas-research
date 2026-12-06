@@ -1,0 +1,280 @@
+{
+  "at": "2026-12-06T06:44:20.328Z",
+  "platform": "win32",
+  "os_release": "10.0.26300",
+  "node": "v24.15.0",
+  "steps": [
+    {
+      "label": "packaging checks",
+      "command": [
+        "node",
+        "tools/check.mjs"
+      ],
+      "exit": 0,
+      "latency_ms": 1140,
+      "details": "Syntax, JSON, package linkage, skill references and zero npm dependencies checked."
+    },
+    {
+      "label": "regressions and corpus",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/*.test.mjs",
+        "evals/data/integrity.test.mjs"
+      ],
+      "exit": 0,
+      "latency_ms": 1002,
+      "details": {
+        "tail": [
+          "# tests 73",
+          "# suites 0",
+          "# pass 73",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# duration_ms 946.5469"
+        ],
+        "failures": []
+      }
+    },
+    {
+      "label": "integrity controls",
+      "command": [
+        "node",
+        "benchmarks/integrity.mjs"
+      ],
+      "exit": 0,
+      "latency_ms": 259,
+      "details": {
+        "revision": "f9b06c67b1d4e04c89a5ba672b44c614dbdd6ced5f2b56c0ca442fa8085dbfe8",
+        "arms": {
+          "source-existence-only": {
+            "matched": 5,
+            "cases": 23,
+            "ms": 0.07399999999999807
+          },
+          "quote-substring-only": {
+            "matched": 9,
+            "cases": 23,
+            "ms": 0.059899999999998954
+          },
+          "strict-ledger": {
+            "matched": 23,
+            "cases": 23,
+            "ms": 196.2086
+          }
+        }
+      }
+    },
+    {
+      "label": "native lifecycle",
+      "command": [
+        "node",
+        "tools/install-smoke.mjs"
+      ],
+      "exit": 0,
+      "latency_ms": 5796,
+      "details": [
+        {
+          "args": [
+            "--version"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 47,
+          "summary": "2.1.332 (Claude Code)"
+        },
+        {
+          "args": [
+            "plugin",
+            "validate",
+            "--strict",
+            "plugins\\veritas-research"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 335,
+          "summary": "√ Validation passed"
+        },
+        {
+          "args": [
+            "plugin",
+            "validate",
+            "--strict",
+            ".claude-plugin\\marketplace.json"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 241,
+          "summary": "√ Validation passed"
+        },
+        {
+          "args": [
+            "plugin",
+            "marketplace",
+            "add",
+            "."
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 258,
+          "summary": ""
+        },
+        {
+          "args": [
+            "plugin",
+            "install",
+            "veritas-research@veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 1090,
+          "summary": ""
+        },
+        {
+          "args": [
+            "plugin",
+            "list",
+            "--json"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 614,
+          "summary": ""
+        },
+        {
+          "args": [
+            "plugin",
+            "details",
+            "veritas-research@veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 627,
+          "summary": "  Skills (1)  research   Agents (1)  evidence-reviewer"
+        },
+        {
+          "args": [
+            "plugin",
+            "marketplace",
+            "update",
+            "veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 238,
+          "summary": ""
+        },
+        {
+          "args": [
+            "plugin",
+            "update",
+            "veritas-research@veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 1003,
+          "summary": "√ veritas-research is already at the latest version (0.1.0)."
+        },
+        {
+          "args": [
+            "plugin",
+            "uninstall",
+            "veritas-research@veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 818,
+          "summary": ""
+        },
+        {
+          "args": [
+            "plugin",
+            "marketplace",
+            "remove",
+            "veritas-local"
+          ],
+          "exit": 0,
+          "ok": true,
+          "ms": 260,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "label": "session discovery",
+      "command": [
+        "node",
+        "tools/discovery.mjs"
+      ],
+      "exit": 0,
+      "latency_ms": 12646,
+      "details": [
+        {
+          "kind": "plugin-dir",
+          "name": "veritas-research:research",
+          "skill_and_command_discovered": true,
+          "exit": 1,
+          "response": "Not logged in · Please run /login",
+          "elapsed_ms": 3101
+        },
+        {
+          "kind": "plugin-zip",
+          "name": "veritas-research:research",
+          "skill_and_command_discovered": true,
+          "exit": 1,
+          "response": "Not logged in · Please run /login",
+          "elapsed_ms": 3154
+        },
+        {
+          "kind": "user-skill",
+          "name": "research",
+          "skill_and_command_discovered": true,
+          "exit": 1,
+          "response": "Not logged in · Please run /login",
+          "elapsed_ms": 3147
+        },
+        {
+          "kind": "project-skill",
+          "name": "research",
+          "skill_and_command_discovered": true,
+          "exit": 1,
+          "response": "Not logged in · Please run /login",
+          "elapsed_ms": 3138
+        }
+      ]
+    },
+    {
+      "label": "held-out plan only",
+      "command": [
+        "node",
+        "evals/run.mjs",
+        "--arm",
+        "A,B,D,E,F",
+        "--split",
+        "heldout"
+      ],
+      "exit": 0,
+      "latency_ms": 65,
+      "details": {
+        "cases": 60,
+        "arms": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "capacity": 90,
+        "prompt_revision": "b62b0255d213bd5fc7024be2c457917bbe247f13eee3b1517918ca2e18d173e8"
+      }
+    }
+  ],
+  "validator_files": {
+    "arithmetic.mjs": "dafb14f4c430f103bcd9ce30aee81e387cfb2870f511788ea26a72c6acf5bb17",
+    "io.mjs": "2666b63a0ab56ce9f71a897bce535e9d4b981cedc49b4ecb0a7a00bff01e399f",
+    "verify.mjs": "7b1df762dcbd1421cad2248e1045e054c359f38252c752c3403ee27574630b4e",
+    "veritas.mjs": "61a48598a227257ed62194b2b07a1e42e95ed57ea2c76e703542182b77d47cce"
+  }
+}

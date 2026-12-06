@@ -1,0 +1,9 @@
+# Review and reconciliation
+
+Generate the packet before sending it for review. Record its `review_digest` in each returned review event. A change to question, scope, claims, evidence, metadata, calculations or contradiction dispositions requires a fresh review of the updated packet. This binds a review to a revision. The reviewer identity is still an attestation.
+
+Use the plugin's evidence-reviewer when available and within authorization. For a standalone install, a separate review invocation can use the same brief. Provide the question, as-of date, source boundaries, claim texts, underlying captures or passages with surrounding context, provenance, calculations and contrary evidence. Withhold proposed states, preferred conclusions, prior reviews and the researcher's deliberation. The packet command emits a starting point. Include relevant adjacent text from the actual source when permitted.
+
+For each claim return its ID, assessment, passage IDs, concise rationale and necessary correction. Check subject identity, attribution, negation, qualifiers, document scope, causality, jurisdiction, event versus publication dates, effective dates, numerical consistency and source independence. Consider whether the quoted words could be accurate while the claim is misleading. Read contrary evidence even if the researcher omitted it from support. Ask what material facet of the question was omitted. Identify unreviewable material.
+
+Use the most recent review of the current claim version. Re-review after changing claim text, evidence or calculation. Keep earlier versions in separate session snapshots. Record method as self, separate or human. A second invocation may share biases and training data. A review cannot recover missing evidence by agreement. Reconcile within the configured budget and disclose missing independent review.

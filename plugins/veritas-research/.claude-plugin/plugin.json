@@ -1,0 +1,7 @@
+{
+  "name": "veritas-research",
+  "version": "0.1.0",
+  "author": {"name": "VERITAS maintainers"},
+  "description": "Evidence-driven research with local citation and numerical checks",
+  "license": "Apache-2.0"
+}

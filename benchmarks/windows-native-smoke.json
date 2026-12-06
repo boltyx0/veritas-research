@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-06T06:42:35.903Z",
+  "type": "native development smoke; outside heldout",
+  "rows": [
+    {
+      "id": "explicit",
+      "prompt": "/veritas-research:research source-only In a fictional notice, 40 of 80 returned forms are signed. What percentage of returned forms is signed? Use just this notice.",
+      "model": "claude-sonnet-4-6",
+      "registered": true,
+      "status": "BLOCKED",
+      "exit": null,
+      "process_error": "ETIMEDOUT",
+      "latency_ms": 25028,
+      "tools_used": [],
+      "answer": null,
+      "error_events": [
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        },
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        },
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        },
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        },
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        },
+        {
+          "subtype": "api_retry",
+          "error_status": null
+        }
+      ],
+      "model_usage": null,
+      "usage": null,
+      "reported_usd": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "veritas-local",
+  "metadata": {"description": "Local distribution of the VERITAS evidence-driven research skill"},
+  "owner": {
+    "name": "VERITAS maintainers"
+  },
+  "plugins": [
+    {
+      "name": "veritas-research",
+      "source": "./plugins/veritas-research",
+      "description": "Claim-level evidence management and local research verification"
+    }
+  ]
+}

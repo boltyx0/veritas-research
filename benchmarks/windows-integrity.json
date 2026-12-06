@@ -1,0 +1,451 @@
+{
+  "type": "deterministic integrity controls; no model outcomes",
+  "node": "v24.15.0",
+  "platform": "win32",
+  "at": "2026-12-06T06:41:03.153Z",
+  "revision": "f9b06c67b1d4e04c89a5ba672b44c614dbdd6ced5f2b56c0ca442fa8085dbfe8",
+  "billed_model_calls": 0,
+  "results": {
+    "source-existence-only": {
+      "matched": 5,
+      "cases": 23,
+      "repetitions_per_case": 12,
+      "elapsed_ms": 0.1057000000000059,
+      "mean_ms_per_check": 0.000382971014492775,
+      "outcomes": [
+        {
+          "case": "original",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "passage and source duplicate with lineage",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "disclosed unanswerable",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "ref/claim-support",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/claim-against",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/passage-source",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/review-claim",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/review-evidence",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/calculation-claim",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/input-evidence",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/allowed-source",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/capitalization",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/number",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/omission",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/punctuation",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/boundary",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/swap",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "invalid digest",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "invalid coordinate",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "unsupported result",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "expired review",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "uncaptured",
+          "expected": "DEGRADED",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "semantic boundary control",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        }
+      ]
+    },
+    "quote-substring-only": {
+      "matched": 9,
+      "cases": 23,
+      "repetitions_per_case": 12,
+      "elapsed_ms": 0.07439999999999714,
+      "mean_ms_per_check": 0.00026956521739129397,
+      "outcomes": [
+        {
+          "case": "original",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "passage and source duplicate with lineage",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "disclosed unanswerable",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "ref/claim-support",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/claim-against",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/passage-source",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/review-claim",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/review-evidence",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/calculation-claim",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/input-evidence",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "ref/allowed-source",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/capitalization",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/number",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/omission",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "quote/punctuation",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/boundary",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/swap",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "invalid digest",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "invalid coordinate",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "unsupported result",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "expired review",
+          "expected": "FAIL",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "uncaptured",
+          "expected": "DEGRADED",
+          "observed": "PASS",
+          "correct": false
+        },
+        {
+          "case": "semantic boundary control",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        }
+      ]
+    },
+    "strict-ledger": {
+      "matched": 23,
+      "cases": 23,
+      "repetitions_per_case": 12,
+      "elapsed_ms": 206.4445,
+      "mean_ms_per_check": 0.7479873188405797,
+      "outcomes": [
+        {
+          "case": "original",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "passage and source duplicate with lineage",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "disclosed unanswerable",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        },
+        {
+          "case": "ref/claim-support",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/claim-against",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/passage-source",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/review-claim",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/review-evidence",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/calculation-claim",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/input-evidence",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "ref/allowed-source",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/capitalization",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/number",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/omission",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/punctuation",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/boundary",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "quote/swap",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "invalid digest",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "invalid coordinate",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "unsupported result",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "expired review",
+          "expected": "FAIL",
+          "observed": "FAIL",
+          "correct": true
+        },
+        {
+          "case": "uncaptured",
+          "expected": "DEGRADED",
+          "observed": "DEGRADED",
+          "correct": true
+        },
+        {
+          "case": "semantic boundary control",
+          "expected": "PASS",
+          "observed": "PASS",
+          "correct": true
+        }
+      ]
+    }
+  }
+}

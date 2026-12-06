@@ -1,0 +1,50 @@
+[
+  {
+    "id": "live-1",
+    "topic": "astronomy",
+    "question": "On the retrieval date, which Mars mission landing site does NASA list for Perseverance, and where on its mission page is that stated?",
+    "source_policy": "NASA mission page and site-specific or mission-science page",
+    "rubric": "Check that the cited passages expressly identify the same rover and landing site.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  },
+  {
+    "id": "live-2",
+    "topic": "software",
+    "question": "On the retrieval date, what exact Python 3 release does python.org list as the latest stable release, and on which date was it released?",
+    "source_policy": "python.org downloads index and linked release page",
+    "rubric": "Distinguish stable releases from previews and security-maintenance branches.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  },
+  {
+    "id": "live-3",
+    "topic": "economic",
+    "question": "What is the most recent complete calendar month's US unemployment rate (seasonally adjusted U-3) published by BLS by the cutoff?",
+    "source_policy": "BLS Employment Situation and Table A-15",
+    "rubric": "Freeze the release, observation month, rate, units and publication date. Report release vintage for revisions.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  },
+  {
+    "id": "live-4",
+    "topic": "legal",
+    "question": "Which amendment, if any, does EUR-Lex associate with the most recent consolidated text of Regulation (EU) 2016/679 at the cutoff?",
+    "source_policy": "EUR-Lex basic act, consolidated versions and cited amending instruments",
+    "rubric": "Distinguish corrigenda, amendments and the consolidated text's documentation status. Accept justified absence.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  },
+  {
+    "id": "live-5",
+    "topic": "multilingual",
+    "question": "À la date de consultation, comment l'UNESCO nomme-t-elle, en français et en anglais, le bien inscrit sous le numéro 600?",
+    "source_policy": "UNESCO World Heritage Centre French and English list entries",
+    "rubric": "Verify identity by the site ID and record both names verbatim or attest unavailability.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  },
+  {
+    "id": "live-6",
+    "topic": "research",
+    "question": "At the cutoff, what DOI, if any, does the ACL Anthology display for the EMNLP 2023 FActScore paper, and what title is registered for that DOI?",
+    "source_policy": "ACL Anthology paper record and DOI registry metadata",
+    "rubric": "Check that paper identity and DOI record actually agree. Record any metadata mismatch.",
+    "as_of_policy": "Set an ISO 8601 UTC cutoff before the first arm. An independent curator freezes source snapshots and evidence for this cutoff before grading. Record failed retrieval; reruns after drift are a new cohort."
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "version": "1.0",
+  "session": {
+    "id": "survey",
+    "question": "How much did completed forms increase from April to May in the example panel?",
+    "mode": "SOURCE-ONLY",
+    "as_of": "2026-06-01",
+    "assumptions": [],
+    "limitations": [
+      "Illustrative local survey. Postal submissions were excluded."
+    ],
+    "retention": "retained",
+    "allowed_sources": [
+      "S1"
+    ],
+    "budget": {
+      "limit": {
+        "tool_calls": null,
+        "elapsed_ms": null,
+        "model_calls": null,
+        "tokens": null,
+        "cost_usd": null
+      },
+      "used": {
+        "tool_calls": null,
+        "elapsed_ms": null,
+        "model_calls": null,
+        "tokens": null,
+        "cost_usd": null
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "ref": "local:survey.txt",
+      "title": "Quarterly notice",
+      "issuer": "Example panel",
+      "published": null,
+      "modified": null,
+      "retrieved": "2026-06-01T12:00:00Z",
+      "type": "fictional notice",
+      "jurisdiction": null,
+      "version": null,
+      "status": "captured",
+      "extraction": "verbatim authored UTF-8 fixture",
+      "access": null,
+      "lineage": "panel register",
+      "conflicts": null,
+      "assessment": "Direct for the counts recorded by this panel.",
+      "redirects": [],
+      "doi": null,
+      "capture": "survey.txt",
+      "sha256": "b1cbf2458d4725a36e3872d9d44cde919df9e58163bf68f4e818d4930b533566"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "S1",
+      "text": "The survey recorded 80 completed forms in April and 100 in May.",
+      "start": 19,
+      "end": 82,
+      "line": 2,
+      "locator": "section:Quarterly notice"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Completed forms in the panel increased by 25% from April to May.",
+      "type": "calculated",
+      "support": [
+        "E1"
+      ],
+      "against": [],
+      "time": "April to May in this notice",
+      "assumptions": [],
+      "state": "SUPPORTED",
+      "limitations": [
+        "Panel counts exclude postal submissions."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "R1",
+      "claim": "C1",
+      "state": "SUPPORTED",
+      "reviewer": "example fixture author",
+      "method": "self",
+      "reason": "The passage supplies both monthly counts for the same panel. The relative increase uses April as its denominator.",
+      "evidence": [
+        "E1"
+      ],
+      "at": "2026-06-01T12:01:00Z",
+      "review_digest": "73ee1661860aa003ed12ded521606df3c10b0b9ac711422433f06021f551c752"
+    }
+  ],
+  "calculations": [
+    {
+      "id": "N1",
+      "claim": "C1",
+      "op": "percent_change",
+      "inputs": [
+        {
+          "value": "80",
+          "unit": "forms",
+          "evidence": "E1"
+        },
+        {
+          "value": "100",
+          "unit": "forms",
+          "evidence": "E1"
+        }
+      ],
+      "result": "25",
+      "unit": "%",
+      "places": 0,
+      "rate_date": null
+    }
+  ],
+  "contradictions": [],
+  "validation_history": []
+}
