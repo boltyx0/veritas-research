@@ -1,69 +1,85 @@
-# Install, update and remove
+# Installation
 
-Use a reviewed local checkout. Commands here use repository-root paths unless stated otherwise. Claude Code 2.1.332 was tested on Windows. Check `claude --version`, `claude plugin --help` and `claude plugin validate --help` on another host. The skill itself is Markdown. Its optional mechanical checks require Node.js 22 or newer. There is no npm install step. [Official skills locations](https://code.claude.com/docs/en/skills) · [Plugin reference](https://code.claude.com/docs/en/plugins-reference)
+VERITAS runs in Claude Code. The Markdown skill uses the research tools and permissions available in your session. The optional local verifier and the standalone installation helper require Node.js 22 or newer. Both use built-in modules.
 
-### Session-local plugin
+## Install from GitHub
 
-```sh
-claude plugin validate --strict ./plugins/veritas-research
+Run these commands in your terminal to add the marketplace, install VERITAS and list your plugins.
+
+```bash
+claude plugin marketplace add boltyx0/veritas-research
+claude plugin install veritas-research@veritas-local --scope user
+claude plugin list
+```
+
+The GitHub repository supplies the marketplace. Its [manifest](../.claude-plugin/marketplace.json) names the marketplace `veritas-local` and the plugin `veritas-research`. User scope makes the plugin available across your local projects.
+
+Check that the plugin is listed and enabled. Start a fresh session with `claude`, then try a research question.
+
+```text
+/veritas-research:research quick When did the first Landsat satellite launch? Cite the mission record.
+```
+
+## Update or remove the plugin
+
+Refresh the catalog, update the plugin, and start a new session to use the updated version.
+
+```bash
+claude plugin marketplace update veritas-local
+claude plugin update veritas-research@veritas-local
+```
+
+### Uninstall
+
+```bash
+claude plugin uninstall veritas-research@veritas-local
+```
+
+If you also want to remove the catalog, run `claude plugin marketplace remove veritas-local`. See the [Claude Code plugin command reference](https://code.claude.com/docs/en/plugins/cli-reference).
+
+## Alternative installations
+
+### Release ZIP for one session
+
+Download `veritas-research-0.2.0-rc.3.zip` and its matching `.sha256` file from the [experimental release](https://github.com/boltyx0/veritas-research/releases/tag/v0.2.0-rc.3). Compare the archive's SHA-256 digest with the checksum file. Start Claude Code from the download directory.
+
+```bash
+claude --plugin-dir ./veritas-research-0.2.0-rc.3.zip
+```
+
+Use the same namespaced skill command as the marketplace installation. The ZIP load ends when you exit that session. [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference)
+
+### Local repository
+
+From the root of a checkout, load the plugin directory for one session.
+
+```bash
 claude --plugin-dir ./plugins/veritas-research
 ```
 
-Enter `/veritas-research:research quick QUESTION` inside the session. Restart without the flag to stop loading that copy. The optional reviewer is `veritas-research:evidence-reviewer`.
+For a persistent install from that checkout, use the following instead of adding the GitHub marketplace. Both sources declare the same catalog name. Keep the checkout available while using the local catalog.
 
-### Local marketplace
-
-```sh
-claude plugin validate --strict .claude-plugin/marketplace.json
+```bash
 claude plugin marketplace add .
-claude plugin install veritas-research@veritas-local
-claude plugin details veritas-research@veritas-local
+claude plugin install veritas-research@veritas-local --scope user
 ```
 
-Start a new session. Local source paths must stay available. To refresh or remove this distribution:
+### Standalone skill
 
-```sh
-claude plugin marketplace update veritas-local
-claude plugin update veritas-research@veritas-local
-claude plugin uninstall veritas-research@veritas-local
-claude plugin marketplace remove veritas-local
-```
+Copy the complete `plugins/veritas-research/skills/research` directory to `~/.claude/skills/research` for personal use or `.claude/skills/research` in the target project. This installs the research skill and its local utilities. The separate evidence reviewer ships with the plugin installation. See [Claude Code skill locations](https://code.claude.com/docs/en/skills).
 
-This repository has no published marketplace address. A local folder-backed installation may report it is already current and that edits appear after restart or `/reload-plugins`. [Official marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces)
+You can also use the repository helper from the checkout root. This example installs the skill for your user account in either PowerShell or a POSIX shell.
 
-### Standalone user or project skill
-
-Copy the entire `plugins/veritas-research/skills/research` directory into the chosen Claude skills directory. The bundled helper performs that copy, rejects an existing name and retains backups on explicit update or removal. These are repository utility commands. The destination layout is native to Claude Code.
-
-PowerShell user installation:
-
-```powershell
+```bash
 node tools/standalone.mjs install "$HOME/.claude/skills"
 ```
 
-POSIX user installation:
+For a project installation, pass the target project's skills directory in place of `"$HOME/.claude/skills"`. Inside Claude Code, invoke the standalone copy with `/research` followed by your question. To update or remove a helper-managed copy, use `update` or `remove` with the same destination. The helper reports where it kept the previous copy.
 
-```sh
-node tools/standalone.mjs install "$HOME/.claude/skills"
-```
+## Troubleshooting
 
-Project installation from this checkout, using a path to the intended project:
+- If the plugin command is missing, check `claude plugin list`, start a new session and use the full name `/veritas-research:research`. A standalone copy uses `/research`.
+- If research cannot reach a source, check the available tools, allowed files and network permissions. A source summary alone cannot support an exact-byte quotation check.
+- If a local quotation check fails, compare the stored UTF-8 text, offsets and line endings with the capture. Editing a source or claim can also invalidate an earlier review.
 
-```sh
-node tools/standalone.mjs install "../my-project/.claude/skills"
-```
-
-For an install into this repository itself, use `.claude/skills` as the destination. Open the target project and invoke `/research audit QUESTION`. To update or remove a helper-managed installation, use `update` or `remove` with the same directory argument. The helper prints where it moved the previous copy. Keep that directory until any local edits have been recovered. A manual copy can be moved out of the skills directory manually. Installing only the standalone directory omits the plugin reviewer. Use a separately authorized review invocation when available.
-
-### Diagnose discovery and execution
-
-- **Command missing.** Check the command palette or `/skills`, restart, and use the namespaced form for plugin installations. Confirm the installed inventory with `claude plugin details veritas-research@veritas-local`. Minimal or restricted settings can suppress discovery. In this environment bare-mode probes omitted ordinary standalone skills from the advertised inventory. Normal clean sessions advertised them.
-- **Different skill named research.** Select the namespaced plugin. The standalone helper leaves an existing directory in place. Choose one installation method per scope to simplify selection.
-- **Missing Node or shell permission.** Use the research instructions, describe the mechanical checks as unavailable, and retain any requirement for strict export. Run the verifier separately in an authorized environment. Native web summaries alone cannot pass an exact-byte check.
-- **Permission or cost limit.** Record the failed action and the resulting evidence gap. A blocked separate review may become a labeled self-review. A strict DEEP export then remains degraded.
-- **Unexpected digest or quote failure.** Compare exact capture bytes, BOM, UTF-8 decoding, newline conventions, offsets, extraction method and review digest. Regenerate the review after source or claim edits. Redirections from Windows PowerShell 5 may add a BOM or use UTF-16. Write JSON and captures as UTF-8 without a BOM.
-- **Unfinished install.** After a crash, inspect the temporary stage, previous backup and `.veritas-research-install.lock` under the selected parent. Restore the prior directory if needed. Only remove a stale lock after confirming no installer is running.
-
-The reproducible probes `node tools/install-smoke.mjs` and `node tools/discovery.mjs` use temporary configurations. The latter records actual session inventory and deliberately blocks model service access. Inventory does not measure natural-language selection accuracy.
-
-On Windows the 0.2.0-rc.1 candidate passed strict native manifest validation, local marketplace installation, inventory, a same-version update check and uninstall using Claude Code 2.1.332. Session discovery exposed the command for the plugin directory, ZIP, standalone user and standalone project forms. The 0.1.0 hosted Ubuntu/macOS/Windows matrix tested portable checks with Node 22 and 24. The rc.3 Windows installation lifecycle passed. Native rc.3 model execution and qualification on additional platforms remain pending. [Candidate results](PRERELEASE.md) · [Baseline CI](https://github.com/boltyx0/veritas-research/actions/runs/47620404062)
+The rc.3 plugin installation lifecycle was tested on Windows with Claude Code 2.1.332. The earlier Linux and macOS CI results apply to portable checks for 0.1.0. See the [qualification notes](PRERELEASE.md) for the test scope.

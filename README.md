@@ -1,91 +1,105 @@
 # VERITAS
 
-VERITAS is an open-source, evidence-driven research skill for Claude Code. It helps answer questions where the distinction between what a source says and what you can conclude from it matters. It combines claim-level evidence tracking, local citation and quotation checks, and a separate reviewer for questions of meaning.
+VERITAS is a research plugin for Claude Code. It tracks the sources behind individual claims, checks citations and quotations locally, and includes a separate reviewer to assess whether the evidence supports a conclusion.
 
-**v0.2.0-rc.3 is an experimental prerelease.** Ordinary interactive research is available. Integrated native delivery of a strict, validated report remains experimental and unqualified.
+VERITAS is experimental. Its verification utilities have been tested, but comparative trials have yet to establish whether it improves research accuracy.
 
-## Install and try it
+## Install
 
-From a checkout of this version, load the plugin for one Claude Code session:
+Add the GitHub marketplace and install the plugin for your user account. This makes VERITAS available across your local projects.
 
-```sh
-claude --plugin-dir ./plugins/veritas-research
+```bash
+claude plugin marketplace add boltyx0/veritas-research
+claude plugin install veritas-research@veritas-local --scope user
 ```
 
-If you have the release ZIP, run this from its download directory after checking its SHA-256 against the supplied checksum:
+Check that `veritas-research@veritas-local` appears in the plugin list, then start Claude Code.
 
-```sh
-claude --plugin-dir ./veritas-research-0.2.0-rc.3.zip
+```bash
+claude plugin list
+claude
 ```
 
-Inside Claude Code:
+Inside Claude Code, invoke the skill with this command. You can also put your question on the same line.
 
 ```text
-/veritas-research:research quick Which effective date does the correction give, and what date did it replace?
-/veritas-research:research Compare the two studies. Which outcomes did each measure, and in which populations?
-/veritas-research:research source-only Audit the revenue-growth claim using only the supplied annual reports.
+/veritas-research:research
 ```
 
-Exit the session to end a session-only load. For persistent installation, run `claude plugin marketplace add .` from the repository root, then `claude plugin install veritas-research@veritas-local`. To uninstall, run `claude plugin uninstall veritas-research@veritas-local`. The optional verifier runs on Node.js 22+ and uses only built-in modules. [Installation and troubleshooting](docs/INSTALLATION.md) ? [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference)
+You need Claude Code and permission to use the tools your question requires, such as web search or local file reads. The optional verifier requires Node.js 22 or newer. It uses built-in modules and needs no npm install step. For a session-only ZIP, a local checkout or a standalone skill, see the [installation guide](docs/INSTALLATION.md).
 
-## Research modes
+## Usage
+
+Choose a mode before the question, or omit it for STANDARD. For questions about local documents, supply the files or their paths.
+
+```text
+/veritas-research:research quick When did the first Landsat satellite launch? Cite the mission record.
+/veritas-research:research deep What evidence links a four-day workweek to employee health? Which findings, if any, come from randomized trials?
+/veritas-research:research Can ordinary Python threads run in parallel in CPython 3.13? Check the versioned documentation and explain which builds support it.
+/veritas-research:research audit Check the claim in report.md that revenue grew 20% against the cited annual accounts. Show the figures and calculation.
+/veritas-research:research source-only Using only the two supplied leases, compare their renewal deadlines and quote the relevant clauses.
+```
 
 | Mode | When to use it |
 |---|---|
-| QUICK | A straightforward factual question that needs one proportionate source check. |
-| STANDARD | Substantive research. The default connects material claims to sources and checks relevant counterevidence. |
-| DEEP | A disputed or consequential question that warrants broader research and separate review where available. |
-| AUDIT | Inspect an existing answer?s quotations, evidence, calculations and qualifications. |
-| SOURCE-ONLY | Answer within a supplied set of materials and identify what they leave unresolved. |
-| OFFLINE | Analyze local evidence with network access excluded from the research workflow. |
+| QUICK | Check a straightforward fact against a relevant source. |
+| STANDARD | Answer a substantive question with evidence for each main claim. |
+| DEEP | Investigate a disputed or complex question, look for contrary evidence and request separate review where available. |
+| AUDIT | Check the claims, citations and calculations in an existing answer or report. |
+| SOURCE-ONLY | Work within the sources you specify and identify what they leave unanswered. |
+| OFFLINE | Use supplied text or approved local files without fetching new evidence. |
 
-## How verification works
+SOURCE-ONLY and OFFLINE guide how Claude gathers evidence. Tool permissions determine which restrictions the host enforces. Selecting OFFLINE does not disconnect a hosted model.
+
+## Verification
 
 ```mermaid
-flowchart LR
-    Q[Question and scope] --> S[Inspect permitted sources]
-    S --> C[Claims, passages and counterevidence]
-    C --> A[Sourced answer with limits]
-    C --> M[Local checks of references, quotes and arithmetic]
-    C --> R[Review meaning, scope and qualifications]
-    R --> V[Reconcile claims]
-    V --> M
-    M --> E[Strict export and delivered-byte check]
+flowchart TD
+    A[Inspect sources] --> B[Link claims to supporting or contrary passages]
+    B --> C[Review conclusions and qualify the answer]
+    B -. Optional separate reviewer .-> C
+    C --> D[Sourced answer]
+    C -. When strict output is requested .-> E[Run local mechanical checks]
+    E -->|Pass| F[Render report and check delivered bytes]
 ```
 
-The researcher records source access, provenance and uncertainty. Two articles repeating one announcement may support attribution while providing only one underlying source. QUICK and ordinary STANDARD answers can stay concise. Detailed ledger instructions load when needed.
+Mechanical checks compare quotations with captured text, resolve evidence references, recompute supported calculations and check the integrity of a rendered report. Semantic review asks whether the passage supports the conclusion. For example, a quotation about one hospital can be accurate even when the answer applies it to an entire country. The [verification architecture](docs/ARCHITECTURE.md) explains what the local tools check.
 
-**Mechanical verification** checks captured bytes, passage boundaries, claim-to-evidence references, calculations and the exact rendered report. **Semantic review** asks whether the passage actually supports the claim, including its dates, population and qualifications. A verbatim quote from a single-site study can still be misleading evidence for a national claim. Separate review is fallible. Free-form additions are outside the strict artifact?s verified boundary. [Architecture](docs/ARCHITECTURE.md) ? [Coverage guide](plugins/veritas-research/skills/research/references/coverage.md)
+## Testing
 
-## Qualification results
+| Check | Observed result |
+|---|---|
+| Automated regression tests | 135 passed on Windows during rc.3 preparation. |
+| Deterministic integrity fixtures | All 23 matched their expected outcomes. |
+| Native evidence reviewer | On 12 internal cases, all 12 verdicts were correct and 11 explanations stayed fully within the evidence. |
+| Native QUICK | One explicitly invoked task completed, and its answer passed source and citation checks. |
+| Plugin installation | The rc.3 installation, update and removal checks passed on Windows. |
 
-| Check | Observed result | Scope |
-|---|---|---|
-| Regression suite | 135/135 passed | Windows, Node 24.15.0, rc.3 preparation. |
-| Deterministic integrity | 23/23 expected outcomes | Mechanical fixtures. Limited source-existence and substring baselines matched 5/23 and 9/23. |
-| Concurrent standalone installation | 48/48 repaired trials passed | Earlier Windows qualification, four processes at a time. The original 11/12 result remains part of the record. |
-| Native evidence reviewer | 12/12 correct verdicts; 11/12 fully supported explanations | One small balanced internal qualification set. |
-| Native QUICK | 1/1 explicit task passed execution and grading | One fictional notice, five supported source assertions and one exact quotation. |
-| Plugin installation | 11 CLI steps passed | Isolated Windows configuration, Claude Code 2.1.332. Included validation, installation, inspection, updates and removal. |
-| Portable CI | Earlier 0.1.0 checks passed on Linux, macOS and Windows | Node 22 and 24. Native rc.3 installation on Linux and macOS remains unqualified. |
-| Integrated strict delivery | 0/6 original strict cases delivered a validated report | A later experimental host handoff also failed. The host runner is outside the production plugin. |
+Earlier portable CI passed on Linux, macOS and Windows for version 0.1.0. Native rc.3 installation on Linux and macOS remains untested. The [qualification notes](docs/PRERELEASE.md) cover installer concurrency trials, test environments and historical strict-delivery failures. The [evaluation guide](evals/README.md) describes the comparison arms and grading methods.
 
-These results come from internal tests and grading, including Codex-assisted review. Matched comparative model trials have not been executed. General factual accuracy, live-web usefulness and superiority over vanilla Claude remain unestablished. [Qualification notes](docs/PRERELEASE.md) ? [Earlier portable CI](https://github.com/boltyx0/veritas-research/actions/runs/47620404062)
+## Known limitations
 
-## Evaluate and contribute
+- Answers can contain invented facts or citations. Mechanical checks cannot establish that every conclusion is true, and semantic reviewers can make their own errors.
+- Integrated native strict report delivery remains experimental and unqualified. Matched comparative research-quality trials have yet to run.
+- Automatic activation can miss a research question. Invoke the skill explicitly when you want to use it.
 
-Run the local integrity checks or print a five-arm plan without making model requests:
+## Update or uninstall
 
-```sh
-npm test
-node benchmarks/integrity.mjs
-node evals/run.mjs --arm A,B,D,E,F --split dev --case loom-01
+Refresh the marketplace before updating the plugin.
+
+```bash
+claude plugin marketplace update veritas-local
+claude plugin update veritas-research@veritas-local
 ```
 
-The evaluation kit includes 120 public research tasks, ten activation controls, the frozen evidence, published development keys, graders and preregistration. These cases support reproducibility. Confirmatory evaluation requires fresh material, isolated keys and separate adjudication. [Evaluation kit](docs/EVALUATION_KIT.md) ? [Five paired interactive questions](docs/INTERACTIVE_TRIAL.md) ? [Preregistration](evals/PREREGISTRATION.md)
+To uninstall the plugin, run this in your terminal.
 
-The next milestones are practical interactive trials, matched vanilla comparisons, independent factuality and citation grading, reliable native strict delivery, and native installation checks on additional platforms. Stable v1.0 depends on sufficient evidence from those checks.
+```bash
+claude plugin uninstall veritas-research@veritas-local
+```
 
-Sources and tool outputs are treated as untrusted data. The local verifier reads bounded captures and makes no network requests. Hosted research uses the provider and permissions you configure. Keep private sources, session traces and sealed examiner keys outside public contributions. [Security and privacy](SECURITY.md) ? [Contributing](CONTRIBUTING.md)
+## Security and contributions
 
-VERITAS is independently maintained and licensed under Apache 2.0. Claude Code and Node.js are separately installed products. [License](LICENSE) ? [Attribution](docs/ATTRIBUTION.md)
+The local verifier reads captured files without making network requests. Research in Claude Code uses the provider and tool permissions you configure. Keep private source material out of public issues and test fixtures. See the [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md).
+
+VERITAS is licensed under the [Apache License 2.0](LICENSE).
